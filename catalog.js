@@ -5491,7 +5491,7 @@ const catalog = [
       "Input": "scan.wav",
       "Audio": "44100 Hz · -10.02 LUFS",
       "Download": "OGG · 44,442 bytes",
-      "SHA-256": "424e714bfe5f168433aac2c0ea2959f22291cbabc001e004696ba852793f238e"
+      "SHA-256": "fa46a88953f92c9f313ff39ade315583c3021277420fed232e25392cece17b0c"
     },
     "related": [],
     "crop": false,
