@@ -28,6 +28,7 @@ function draw(){
 }
 function reset(category="All",saved=false){group=category;favorites=saved;$("q").value="";draw()}
 function show(t){
+ $('reel').pause();
  const data=Object.entries(t.info).map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('');
  $('section').textContent=t.category+' / '+ext(t);
  const parts=t.parts?'<section class="parts"><span class="mono">Inside this scene</span><div class="actions">'+t.parts.map(p=>'<a download title="SHA-256 '+esc(p.sha256)+'" href="'+esc(p.file)+'">'+esc(p.label)+' · '+ext(p).toUpperCase()+' ↓</a>').join('')+'</div></section>':'';
@@ -73,18 +74,54 @@ $('browse').onclick=e=>{e.preventDefault();reset();$('index').scrollIntoView()};
 $('saved').onclick=()=>{reset('All',!favorites);$('index').scrollIntoView()};
 document.addEventListener('keydown',e=>{if(e.key=='/'&&!current&&document.activeElement!==$('q')){e.preventDefault();$('q').focus()}if(e.key==="Enter"&&document.activeElement===$("q"))$('index').scrollIntoView()});
 const featured=['abyss-pack','dock-pack','alpine-pack','neon','patina','warden','hound'].map(id=>index.get(id)).filter(Boolean);
+const reel=$('reel'), playReel=$('playReel'), chapters=$('chapters');
+reel.controls=false;
+playReel.hidden=false;
+function playFrom(seconds){
+ reel.currentTime=seconds;
+ reel.controls=true;
+ playReel.hidden=true;
+ reel.play().catch(error=>{
+  if(error.name!=='AbortError'){
+   reel.controls=false;
+   playReel.hidden=false;
+  }
+ });
+}
+playReel.onclick=()=>{
+ playFrom(0);
+ reel.focus({preventScroll:true});
+};
+for(const button of chapters.children)button.onclick=()=>playFrom(Number(button.dataset.start));
+reel.ontimeupdate=()=>{
+ for(const button of chapters.children){
+  const start=Number(button.dataset.start);
+  button.classList.toggle('active',!reel.ended && reel.currentTime>=start && reel.currentTime<start+6);
+ }
+};
+reel.onended=()=>{
+ reel.controls=false;
+ playReel.hidden=false;
+};
 function feature(delta){
- slide=(slide+delta+featured.length)%featured.length;
- const t=featured[slide]||catalog[0];
+ const count=featured.length+1;
+ slide=(slide+delta+count)%count;
+ const isReel=slide===0;
+ $('showcase').hidden=chapters.hidden=!isReel;
+ $('cover').hidden=$('spotlight').hidden=isReel;
+ if(isReel)return;
+ reel.pause();
+ const t=featured[slide-1];
  $('cover').innerHTML='<img src="'+t.image+'" alt="'+esc(t.title)+'">';
  $('cover').dataset.open=t.id;
- $('issue').textContent='Spotlight  /  0'+(slide+1)+' of 0'+featured.length;
+ $('issue').textContent='Spotlight  /  0'+slide+' of 0'+featured.length;
  $('featureTitle').textContent=t.title+'  ·  '+(movie(t)?'Three.js + Csound':'Blender');
 }
 $('total').textContent=catalog.length;$('prev').onclick=()=>feature(-1);$('next').onclick=()=>feature(1);
 feature(0);draw();addEventListener('hashchange',route);route();
 document.addEventListener('play',e=>document.querySelectorAll('audio,video').forEach(a=>{if(a!==e.target)a.pause()}),true);
 $('method').onclick=$('about').onclick=()=>{
+ reel.pause();
  $('section').textContent='AILAB / Method';
  $('body').innerHTML='<div class="details"><h2 id="dTitle">One local workstation</h2><p>An agent selects tools, writes scripts, and hands files between them. The generators run locally on Windows or Linux under WSL. This page serves the finished files.</p><dl><dt>Graphics</dt><dd>NVIDIA GeForce RTX 5090 · 32 GB</dd><dt>CPU</dt><dd>Geometry, audio synthesis, conversion, and software rendering also run locally.</dd><dt>Prompts</dt><dd>Model entries use the recorded generation brief. Other examples show a request an agent can turn into a local command.</dd><dt>Evidence</dt><dd>Open any card for its tool, sample request, format and file checksum. Timings refer to an individual recorded run. Host GPU readings include other applications.</dd><dt>Previews</dt><dd>Geometry diagrams show exported data. Audio waveforms come from the downloadable recording. Some plug-ins are illustrated by their rendered proof.</dd></dl><p>Search by name, file format or task. Saved examples stay in this browser.</p></div>';
  $('detail').showModal();$('detail').scrollTop=0;
