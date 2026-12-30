@@ -90,7 +90,7 @@ const catalog = [
   },
   {
     "id": "ming-image",
-    "title": "Open day",
+    "title": "Station open day",
     "tool": "Ming Image",
     "url": "https://huggingface.co/inclusionAI",
     "category": "Images",
@@ -198,23 +198,23 @@ const catalog = [
   },
   {
     "id": "trellis-model",
-    "title": "Salvage crate",
+    "title": "Ice cream express",
     "tool": "TRELLIS.2",
     "url": "https://github.com/microsoft/TRELLIS.2",
     "category": "3D",
-    "prompt": "Reconstruct the cargo crate as a textured GLB from one picture.",
+    "prompt": "Reconstruct a miniature ice cream truck as a textured GLB from one picture.",
     "caption": "Local test output. The recorded engine and run time are shown below.",
     "image": "media/trellis-model.webp",
     "file": "media/trellis-model.glb",
-    "command": "python3 ailab.py run trellis-model",
+    "command": "python3 ailab.py run trellis-model --input ice.png",
     "info": {
       "Engine": "ComfyUI TRELLIS.2 on cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
-      "Run time": "127.969 s · original test, including setup",
+      "Run time": "231.187 s · original test, including setup",
       "Seed": "710",
-      "Host GPU": "17,327 MiB peak in sampled device totals, including other jobs",
-      "Source file": "model.glb · SHA-256 0e4178dc0682e13ea178bba05cd79b8c8ef04253cf89e3cd128263960878864d",
-      "Download": "GLB · 11,116,524 bytes",
-      "SHA-256": "0e4178dc0682e13ea178bba05cd79b8c8ef04253cf89e3cd128263960878864d"
+      "Host GPU": "22,891 MiB peak in sampled device totals, including other jobs",
+      "Source file": "model.glb · SHA-256 642a0829e4478a27f0c65828e0a26f44a9358f0420cfebb295f9d872f49bd184",
+      "Download": "GLB · 13,724,700 bytes",
+      "SHA-256": "642a0829e4478a27f0c65828e0a26f44a9358f0420cfebb295f9d872f49bd184"
     },
     "related": [],
     "crop": false,
@@ -365,23 +365,23 @@ const catalog = [
   },
   {
     "id": "minimax-video",
-    "title": "Brass in motion",
+    "title": "Origami fox",
     "tool": "MiniMax H3",
     "url": "https://huggingface.co/MiniMaxAI",
     "category": "Motion",
-    "prompt": "A close-up of a small brass bell hanging in front of a dark green wall. It swings to the left and rings once with a clear bright tone, then slowly comes to rest. Soft side light, still camera.",
-    "caption": "Render a second local take on the same camera brief.",
+    "prompt": "Close shot of a small glowing origami fox made of folded amber paper crossing a mossy log at night in a deep green ancient forest. Tiny fireflies drift. The fox pauses, turns its head toward the camera. Soft cinematic lighting, tactile stop-motion look, shallow focus.",
+    "caption": "Animate a folded paper creature in a miniature forest.",
     "image": "media/minimax-video.webp",
     "file": "media/minimax-video.mp4",
-    "command": "python3 ailab.py run minimax-video --prompt \"A close-up of a small brass bell hanging in front of a dark green wall. It swings to the left and rings once with a clear bright tone, then slowly comes to rest. Soft side light, still camera.\"",
+    "command": "python3 ailab.py run minimax-video --prompt \"Close shot of a small glowing origami fox made of folded amber paper crossing a mossy log at night in a deep green ancient forest. Tiny fireflies drift. The fox pauses, turns its head toward the camera. Soft cinematic lighting, tactile stop-motion look, shallow focus.\"",
     "info": {
       "Engine": "ComfyUI MiniMax-H3 turbo on cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
-      "Run time": "51.047 s · original test, including setup",
+      "Run time": "85.062 s · original test, including setup",
       "Seed": "710",
-      "Host GPU": "31,696 MiB peak in sampled device totals, including other jobs",
-      "Source file": "video.mp4 · SHA-256 f38b4c73235e1549b59975f87eb537c83c7dc48cd7fe71f77bc596c899071367",
-      "Download": "MP4 · 391,293 bytes",
-      "SHA-256": "291815cc6ec3dae85902a6d034247f965b9f6f80fcc7cc646642d9d1bcf38c35"
+      "Host GPU": "31,831 MiB peak in sampled device totals, including other jobs",
+      "Source file": "video.mp4 · SHA-256 d51423384bf97c8c21d69a0bb93694a20d178dee241339fd32d6a8f721340dcc",
+      "Download": "MP4 · 1,081,447 bytes",
+      "SHA-256": "5ba98050de25dfefaad263e1ac3c27acc0df077830e66bdeaa30efb5cc7ba590"
     },
     "related": [],
     "crop": true,
@@ -389,23 +389,23 @@ const catalog = [
   },
   {
     "id": "ming-edit",
-    "title": "Signal red",
+    "title": "Lisboa",
     "tool": "Ming Image",
     "url": "https://huggingface.co/inclusionAI",
     "category": "Images",
-    "prompt": "Change the grey-blue painted metal of the crate to bright red. Keep the orange parts, the glowing light, the camera angle, the background and all other parts of the image completely unchanged.",
-    "caption": "Use a reference image to guide a material change.",
+    "prompt": "Add the word \"LISBOA\" across the sky in tall bold cream block lettering. Preserve the street, cable car and overall graphic style.",
+    "caption": "Add lettering to an illustrated travel poster.",
     "image": "media/ming-edit.webp",
     "file": "media/ming-edit.png",
-    "command": "python3 ailab.py run ming-edit --prompt \"Change the grey-blue painted metal of the crate to bright red. Keep the orange parts, the glowing light, the camera angle, the background and all other parts of the image completely unchanged.\" --input crate.png",
+    "command": "python3 ailab.py run ming-edit --prompt \"Add the word \\\"LISBOA\\\" across the sky in tall bold cream block lettering. Preserve the street, cable car and overall graphic style.\" --input subway.png",
     "info": {
       "Engine": "ComfyUI Ming Image 0.2 Design edit on cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
-      "Run time": "29.297 s · original test, including setup",
+      "Run time": "50.531 s · original test, including setup",
       "Seed": "710",
-      "Host GPU": "29,966 MiB peak in sampled device totals, including other jobs",
-      "Source file": "image.png · SHA-256 8bbcd6bc7f3a2fa4903599f0e49ab359b6eb52bde2a4266af3f4b6ce8241dae4",
-      "Download": "PNG · 1,149,336 bytes",
-      "SHA-256": "671bd9088b97213b32a943b40268b30899a0b57016ee668c4bb64946527650ba"
+      "Host GPU": "30,508 MiB peak in sampled device totals, including other jobs",
+      "Source file": "image.png · SHA-256 5b8d5f090f09eadf8d7bf325e80755de63e1ec6cf3940dd1ffcfbe3dfd148334",
+      "Download": "PNG · 1,818,116 bytes",
+      "SHA-256": "683406eeb75a6c0d776f5ae194e415271a49de243b25e0fe03fff797fb85ef3a"
     },
     "related": [],
     "crop": false,
@@ -413,23 +413,23 @@ const catalog = [
   },
   {
     "id": "ltx-animate",
-    "title": "Power cycle",
+    "title": "Deep current",
     "tool": "LTX-2.5",
     "url": "https://github.com/Lightricks/LTX-2",
     "category": "Motion",
-    "prompt": "The camera stays still. The light strip on the front of the metal crate flickers and then glows brighter while white steam hisses loudly out of the side vents and drifts upward.",
+    "prompt": "The jellyfish gently contracts its bell, rises slowly and trails its long glowing tentacles. Fixed underwater camera.",
     "caption": "Animate a still asset into an in-world insert.",
     "image": "media/ltx-animate.webp",
     "file": "media/ltx-animate.mp4",
-    "command": "python3 ailab.py run ltx-animate --prompt \"The camera stays still. The light strip on the front of the metal crate flickers and then glows brighter while white steam hisses loudly out of the side vents and drifts upward.\" --input crate.png",
+    "command": "python3 ailab.py run ltx-animate --prompt \"The jellyfish gently contracts its bell, rises slowly and trails its long glowing tentacles. Fixed underwater camera.\" --input reef.png",
     "info": {
       "Engine": "ComfyUI LTX-2.5 distilled image-to-video on cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
-      "Run time": "49.797 s · original test, including setup",
+      "Run time": "84.672 s · original test, including setup",
       "Seed": "710",
-      "Host GPU": "31,681 MiB peak in sampled device totals, including other jobs",
-      "Source file": "video.mp4 · SHA-256 7a699d88c375ee3e49c683a7731c5e982c07cefb96d9fbd5be6f70f1a7529b21",
-      "Download": "MP4 · 897,013 bytes",
-      "SHA-256": "369d80f2b4d95db0b7a90642bae6ef28baa2f75ac592bb01b5304099cd536f37"
+      "Host GPU": "31,660 MiB peak in sampled device totals, including other jobs",
+      "Source file": "video.mp4 · SHA-256 1e636a3ae4735cc55428a3c2ff914bff3760b636886c0195a4f8e6aed56a8a0e",
+      "Download": "MP4 · 1,533,247 bytes",
+      "SHA-256": "c79c115299ea1ea77d486a53f6b97253c9827ba3917daf2867d8e06f63a036b1"
     },
     "related": [],
     "crop": false,
@@ -437,23 +437,23 @@ const catalog = [
   },
   {
     "id": "minimax-animate",
-    "title": "Emergency light",
+    "title": "Through the clouds",
     "tool": "MiniMax H3",
     "url": "https://huggingface.co/MiniMaxAI",
     "category": "Motion",
-    "prompt": "The camera stays still. The light strip on the front of the metal crate flickers and then glows brighter while white steam hisses loudly out of the side vents and drifts upward.",
+    "prompt": "The red biplane flies steadily along the ridge. Its propeller spins, clouds drift behind it, and the camera follows the plane smoothly.",
     "caption": "Drive an image-to-video shot from an existing prop.",
     "image": "media/minimax-animate.webp",
     "file": "media/minimax-animate.mp4",
-    "command": "python3 ailab.py run minimax-animate --prompt \"The camera stays still. The light strip on the front of the metal crate flickers and then glows brighter while white steam hisses loudly out of the side vents and drifts upward.\" --input crate.png",
+    "command": "python3 ailab.py run minimax-animate --prompt \"The red biplane flies steadily along the ridge. Its propeller spins, clouds drift behind it, and the camera follows the plane smoothly.\" --input station.png",
     "info": {
       "Engine": "ComfyUI MiniMax-H3 turbo image-to-video on cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
-      "Run time": "53.578 s · original test, including setup",
+      "Run time": "67.89 s · original test, including setup",
       "Seed": "710",
-      "Host GPU": "31,653 MiB peak in sampled device totals, including other jobs",
-      "Source file": "video.mp4 · SHA-256 90474be47eef589580f99b98b50c56fc62dd23c5a3692476c7924a0ee8019a3d",
-      "Download": "MP4 · 406,220 bytes",
-      "SHA-256": "0bfc4eb05b7ba2fe923126c7f84c95063ec03fa4fb673eccfa25e4a0126f0ff0"
+      "Host GPU": "31,735 MiB peak in sampled device totals, including other jobs",
+      "Source file": "video.mp4 · SHA-256 be9e1d9acca48677b9357db6b0a602b12e5bc049a000a0e73c9aa587b34ccd29",
+      "Download": "MP4 · 993,642 bytes",
+      "SHA-256": "08b6f12a5e6d119a194083e16acbefbd421c29a21bf9b4ed02f39a3a27229fa3"
     },
     "related": [],
     "crop": false,
@@ -605,18 +605,18 @@ const catalog = [
     "tool": "FFmpeg + Csound",
     "url": "https://ffmpeg.org",
     "category": "Motion",
-    "prompt": "Combine the station graphic and the lock sound into an H.264 preview.",
+    "prompt": "Combine an airlock insignia and the lock sound into an H.264 preview.",
     "caption": "Local test output. The recorded engine and run time are shown below.",
     "image": "media/preview.webp",
     "file": "media/preview.mp4",
-    "command": "python3 ailab.py run preview",
+    "command": "python3 ailab.py run preview --input preview.png",
     "info": {
       "Engine": "WSL Ubuntu Csound + Windows FFmpeg h264_nvenc",
-      "Run time": "1.718 s · original test, including setup",
-      "Host GPU": "3,614 MiB peak in sampled device totals, including other jobs",
-      "Source file": "preview.mp4 · SHA-256 c7ec133870a6fe12fe181d80e4b44858322b05c3cfe7c811ddaa35353caf385a",
-      "Download": "MP4 · 132,481 bytes",
-      "SHA-256": "a1247a712313b5355091b6810bde91391446452431471e41a6d95e7bdd1e5a25"
+      "Run time": "5.297 s · original test, including setup",
+      "Host GPU": "4,597 MiB peak in sampled device totals, including other jobs",
+      "Source file": "preview.mp4 · SHA-256 0a820a289a92a113dd335d5ac4ec5fece2aa897432e04f1d4440f4a47698b99b",
+      "Download": "MP4 · 116,530 bytes",
+      "SHA-256": "645cdc2a199c393622670b6696613218a2193f7491d9f51a86e99bb5f84f59ab"
     },
     "related": [],
     "crop": false,
@@ -652,18 +652,18 @@ const catalog = [
     "tool": "OpenImageIO + KTX",
     "url": "https://openimageio.readthedocs.io",
     "category": "Materials",
-    "prompt": "Convert an icon to a linear image and a compressed GPU texture.",
+    "prompt": "Convert a contour pattern to a linear image and a compressed GPU texture.",
     "caption": "Local test output. The recorded engine and run time are shown below.",
     "image": "media/texture.webp",
     "file": "media/texture.ktx2",
-    "command": "python3 ailab.py run texture",
+    "command": "python3 ailab.py run texture --input texture.png",
     "info": {
       "Engine": "WSL Ubuntu OpenImageIO 2.5.19.1 + KTX UASTC",
-      "Run time": "3.125 s · original test, including setup",
-      "Host GPU": "3,800 MiB peak in sampled device totals, including other jobs",
-      "Source file": "color.ktx2 · SHA-256 c746991049b5616087d334471542f283794a854d759b6dafd3f6c579327a1bd3",
-      "Download": "KTX2 · 349,968 bytes",
-      "SHA-256": "c746991049b5616087d334471542f283794a854d759b6dafd3f6c579327a1bd3"
+      "Run time": "5.547 s · original test, including setup",
+      "Host GPU": "4,910 MiB peak in sampled device totals, including other jobs",
+      "Source file": "color.ktx2 · SHA-256 15bcb4158f94874bb618b0e690ef2b6bb708df9dac6e2fafd5efeb29c6217136",
+      "Download": "KTX2 · 786,896 bytes",
+      "SHA-256": "15bcb4158f94874bb618b0e690ef2b6bb708df9dac6e2fafd5efeb29c6217136"
     },
     "related": [],
     "crop": false,
@@ -698,18 +698,18 @@ const catalog = [
     "tool": "Krita",
     "url": "https://krita.org",
     "category": "Images",
-    "prompt": "Apply the local paint filter to the station icon.",
+    "prompt": "Apply the local paint filter to a pentagonal print.",
     "caption": "Local test output. The recorded engine and run time are shown below.",
     "image": "media/krita-filter.webp",
     "file": "media/krita-filter.png",
-    "command": "python3 ailab.py run krita-filter",
+    "command": "python3 ailab.py run krita-filter --input krita-filter.png",
     "info": {
       "Engine": "WSL Ubuntu Krita 6.0.1",
-      "Run time": "11.86 s · original test, including setup",
-      "Host GPU": "3,800 MiB peak in sampled device totals, including other jobs",
-      "Source file": "filtered.png · SHA-256 b214411eb11d08b46bd30259c1f00311acd13bc8189a04db414908cc40ef0811",
-      "Download": "PNG · 32,789 bytes",
-      "SHA-256": "33166b8f5f37a315bd52c07fcee05c2cd5d4486cef203661e2729b4b85dc5ffd"
+      "Run time": "28.281 s · original test, including setup",
+      "Host GPU": "14,358 MiB peak in sampled device totals, including other jobs",
+      "Source file": "filtered.png · SHA-256 2334dc2c9f4d939bdefbfa736339967d0a128a5581d8077419f1e523b7052c48",
+      "Download": "PNG · 16,622 bytes",
+      "SHA-256": "a2c63812d052a6437d02392fd299f12fd3a27f644ce061bb2db587f2cc067e65"
     },
     "related": [],
     "crop": false,
@@ -794,14 +794,14 @@ const catalog = [
     "caption": "Local test output. The recorded engine and run time are shown below.",
     "image": "media/icon-set.webp",
     "file": "media/icon-set.png",
-    "command": "python3 ailab.py run icon-set",
+    "command": "python3 ailab.py run icon-set --input icon-set.png",
     "info": {
       "Engine": "WSL Ubuntu ImageMagick CPU",
-      "Run time": "5.562 s · original test, including setup",
-      "Host GPU": "3,604 MiB peak in sampled device totals, including other jobs",
-      "Source file": "icon-128.png · SHA-256 b2c43deaa376f473e6760bc0b9405b67f83680794bebf20ecc411140bdb180eb",
-      "Download": "PNG · 10,380 bytes",
-      "SHA-256": "fa211fb2fd9a37f17b05498308947a3232e3039973676fa749605c8f6297de81"
+      "Run time": "14.156 s · original test, including setup",
+      "Host GPU": "4,235 MiB peak in sampled device totals, including other jobs",
+      "Source file": "icon-128.png · SHA-256 215ff0771414995a4f42307a77eabf1d108e1591570f5a0c05eb506acfdc4d45",
+      "Download": "PNG · 8,929 bytes",
+      "SHA-256": "fbc27b391555bc73ff3726c2d2f4791c5009915c509a4bc5338d0e016d455e2d"
     },
     "related": [],
     "crop": false,
@@ -813,18 +813,18 @@ const catalog = [
     "tool": "Laigter",
     "url": "https://github.com/azagaya/laigter",
     "category": "Materials",
-    "prompt": "Derive a tangent-space normal map from a flat emblem.",
+    "prompt": "Derive a tangent-space normal map from a tiled panel.",
     "caption": "Local test output. The recorded engine and run time are shown below.",
     "image": "media/maps.webp",
     "file": "media/maps.png",
-    "command": "python3 ailab.py run maps",
+    "command": "python3 ailab.py run maps --input maps.png",
     "info": {
       "Engine": "WSL Ubuntu Laigter, no GUI",
-      "Run time": "2.891 s · original test, including setup",
-      "Host GPU": "3,622 MiB peak in sampled device totals, including other jobs",
-      "Source file": "input_n.png · SHA-256 3c5b5c5c42b9200df473ae56c90273620c7611cbd8deb4ce243471531be05aca",
-      "Download": "PNG · 112,213 bytes",
-      "SHA-256": "c740aa9274fb7b1361c00bc915a7f23e4c8e69bc5f4ff5582b2888c88898529f"
+      "Run time": "8.157 s · original test, including setup",
+      "Host GPU": "19,379 MiB peak in sampled device totals, including other jobs",
+      "Source file": "input_n.png · SHA-256 7547b3860f0b2db85a4039ccd8ec75897336810c2c29420a3139792e8cfbab48",
+      "Download": "PNG · 327,846 bytes",
+      "SHA-256": "903878ec8d73826c2317e1223495c28249ea12dac275bc3676fc6d5f981ad7a1"
     },
     "related": [],
     "crop": false,
@@ -2213,15 +2213,15 @@ const catalog = [
     "info": {
       "Input": "static mesh",
       "Output": "quads.obj",
-      "Run time": "0.52 s · including preview",
-      "Quads": "3224",
-      "Faces": "3224",
-      "Input triangles": "8064",
-      "Output triangles": "6448",
+      "Run time": "7.13 s · including preview",
+      "Quads": "3254",
+      "Faces": "3254",
+      "Input triangles": "8256",
+      "Output triangles": "6508",
       "Helpers": "Instant Meshes",
       "Execution": "Local CPU",
-      "Download": "OBJ · 340,634 bytes",
-      "SHA-256": "68c0bd951ea41f67501556807fb861b48b039ef5bbd8d5fd74cf4c5fd03ae689"
+      "Download": "OBJ · 345,776 bytes",
+      "SHA-256": "33b53a02a9ff8bf5e4dbea22e598ba6ca91fe92fba555f82f5f56cb784cfa0e5"
     },
     "related": [
       [
@@ -2246,15 +2246,15 @@ const catalog = [
     "info": {
       "Input": "static mesh",
       "Output": "quads.obj",
-      "Run time": "0.69 s · including preview",
-      "Quads": "842",
-      "Faces": "842",
-      "Input triangles": "8064",
-      "Output triangles": "1684",
+      "Run time": "1.17 s · including preview",
+      "Quads": "703",
+      "Faces": "703",
+      "Input triangles": "5120",
+      "Output triangles": "1406",
       "Helpers": "quadriflow",
       "Execution": "Local CPU",
-      "Download": "OBJ · 39,904 bytes",
-      "SHA-256": "49431d42769dd34fc85f63b9dd1825da37f9ab2d3636946b2abc0e4fcc5a3919"
+      "Download": "OBJ · 33,472 bytes",
+      "SHA-256": "b9b0a0fb787dfd934d9617d5b25181bfe36a27b3594bcd1a3c95c0bda9a7f77f"
     },
     "related": [
       [
@@ -2262,6 +2262,32 @@ const catalog = [
         "https://www.assimp.org"
       ]
     ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "ftetwild",
+    "title": "fTetWild",
+    "tool": "fTetWild",
+    "url": "https://github.com/wildmeshing/fTetWild",
+    "category": "3D",
+    "prompt": "Tetrahedralize triangle soup with the fTetWild Python binding.",
+    "caption": "Tetrahedralize triangle soup with the fTetWild Python binding. The preview comes from the test run. The download contains the volume.msh output.",
+    "image": "media/ftetwild.webp",
+    "file": "media/ftetwild.msh",
+    "command": "python3 ailab.py geometry sample ftetwild output",
+    "info": {
+      "Input": "static mesh",
+      "Output": "volume.msh",
+      "Run time": "4.0 s · including preview",
+      "Tetrahedra": "1328",
+      "Volume": "1.70579",
+      "Helpers": "python",
+      "Execution": "Local CPU",
+      "Download": "MSH · 62,007 bytes",
+      "SHA-256": "2223733c372a53fd82019ccea13e79b7383c643dc221b2269bd8bc077e7832d7"
+    },
+    "related": [],
     "crop": false,
     "pair": true
   },
@@ -2279,13 +2305,13 @@ const catalog = [
     "info": {
       "Input": "oriented PLY",
       "Output": "surface.ply",
-      "Run time": "4.87 s · including preview",
+      "Run time": "6.52 s · including preview",
       "Input points": "10500",
-      "Vertices": "37475",
+      "Vertices": "36276",
       "Helpers": "PoissonRecon",
       "Execution": "Local CPU",
-      "Download": "PLY · 1,649,075 bytes",
-      "SHA-256": "b4c3d1e70485e02a36ebf1ef94834946db12839ab6239eea8b389755016ca965"
+      "Download": "PLY · 1,596,255 bytes",
+      "SHA-256": "043ce92fa0019b4f1866fe81cb8f4fcbec5f58a4eb5c6d2a7728165cbb564b2e"
     },
     "related": [
       [
@@ -2371,12 +2397,12 @@ const catalog = [
     "info": {
       "Input": "PLY",
       "Output": "sampled.ply",
-      "Run time": "1.33 s · including preview",
+      "Run time": "2.49 s · including preview",
       "Input points": "10500",
       "Vertices": "2625",
       "Helpers": "xvfb-run",
       "Download": "PLY · 63,302 bytes",
-      "SHA-256": "1617885a7dc4f01c61cbb0b1761a74d2884d9220cc731eb3174b21fe785bf278"
+      "SHA-256": "01abf5793cb12f5877db0532d91e98deddd9fa40b71c01069c63704364015c90"
     },
     "related": [
       [
@@ -2401,12 +2427,12 @@ const catalog = [
     "info": {
       "Input": "static mesh",
       "Output": "field.vdb",
-      "Run time": "0.75 s · including preview",
-      "Input triangles": "8064",
-      "Output triangles": "5852",
+      "Run time": "2.36 s · including preview",
+      "Input triangles": "20480",
+      "Output triangles": "7308",
       "Helpers": "vdb_tool",
-      "Download": "VDB · 368,293 bytes",
-      "SHA-256": "16c54b695e3fedeb529cdb0fbcd7cb7610caead232617d02b3b207c26e5fb95a"
+      "Download": "VDB · 350,014 bytes",
+      "SHA-256": "b116f9d88612205558ee3d0c4021b7343575e2fae5729eb138cac969f6491567"
     },
     "related": [
       [
@@ -2468,15 +2494,15 @@ const catalog = [
     "info": {
       "Input": "GLB",
       "Output": "packed.glb",
-      "Run time": "1.8 s · including preview",
-      "Before bytes": "535592",
-      "After bytes": "284656",
-      "Clips": "1",
-      "Triangles": "10240",
-      "Warnings": "4",
+      "Run time": "3.42 s · including preview",
+      "Before bytes": "92972",
+      "After bytes": "52068",
+      "Clips": "0",
+      "Triangles": "5120",
+      "Warnings": "0",
       "Helpers": "gltfpack → node → blender",
-      "Download": "GLB · 284,656 bytes",
-      "SHA-256": "1fc324719b544fe8001bf1f64778175019df255fa93019f252d67548dec5fe86"
+      "Download": "GLB · 52,068 bytes",
+      "SHA-256": "cc75b084031a0d874efa75bd77d0da0b0d7236b51c0ded0a6a7c231726521ffe"
     },
     "related": [],
     "crop": false,
@@ -2496,13 +2522,13 @@ const catalog = [
     "info": {
       "Input": "mesh",
       "Output": "converted.glb",
-      "Run time": "0.38 s · including preview",
-      "Input triangles": "8064",
-      "Output triangles": "8064",
+      "Run time": "0.35 s · including preview",
+      "Input triangles": "2192",
+      "Output triangles": "2192",
       "Helpers": "assimp",
       "Execution": "Local CPU",
-      "Download": "GLB · 146,408 bytes",
-      "SHA-256": "d4186dcde66c83218fbefc7937c4a0ef88b5fa5382664087b4a31d70f2e4f471"
+      "Download": "GLB · 40,740 bytes",
+      "SHA-256": "024e48ec0f09dbe3879cfb1a720b34419dc3e2b0b59fa8fe1c8726d6b180afa5"
     },
     "related": [
       [
@@ -2531,15 +2557,15 @@ const catalog = [
     "info": {
       "Input": "static mesh",
       "Output": "mesh.drc",
-      "Run time": "0.32 s · including preview",
-      "Before bytes": "277613",
-      "After bytes": "8401",
-      "Input triangles": "8064",
-      "Output triangles": "8064",
+      "Run time": "0.58 s · including preview",
+      "Before bytes": "173885",
+      "After bytes": "7479",
+      "Input triangles": "5120",
+      "Output triangles": "5120",
       "Helpers": "draco_encoder → draco_decoder",
       "Execution": "Local CPU",
-      "Download": "DRC · 8,401 bytes",
-      "SHA-256": "03583d1099c6ed723dd940154049825b06ec84929ff2cad2a12fe210db84b83f"
+      "Download": "DRC · 7,479 bytes",
+      "SHA-256": "6bb6ae160f01078c4db8ef573485cd8decc1a74eef96a2e2ad710b501aad9ad4"
     },
     "related": [],
     "crop": false,
@@ -2673,12 +2699,12 @@ const catalog = [
     "info": {
       "Input": "PNG",
       "Output": "texture.ktx2",
-      "Run time": "0.31 s · including preview",
+      "Run time": "0.74 s · including preview",
       "Levels": "10",
-      "Bytes": "1049028",
+      "Bytes": "2359752",
       "Helpers": "ktx",
-      "Download": "KTX2 · 1,049,028 bytes",
-      "SHA-256": "b2e7842da0c6a4c4b4f1b65075380c4976ea2367e69dcef3970628ec1df24e54"
+      "Download": "KTX2 · 2,359,752 bytes",
+      "SHA-256": "4a2897ea1c7bd8aba5bfe489fa805e6237f03dd223656d7f6df169429695bc94"
     },
     "related": [],
     "crop": false,
@@ -2698,12 +2724,12 @@ const catalog = [
     "info": {
       "Input": "image",
       "Output": "processed.png",
-      "Run time": "0.95 s · including preview",
+      "Run time": "1.33 s · including preview",
       "Width": "256",
       "Helpers": "oiiotool",
       "Execution": "Local CPU",
-      "Download": "PNG · 136,878 bytes",
-      "SHA-256": "f9a5991e79e5954f33dbf4a33626a23f3752c1dc90ecf18e98b024580fe47db5"
+      "Download": "PNG · 66,574 bytes",
+      "SHA-256": "faaa05d43686381e3714522206e4a81f4bfc0b95649c7dc693d8b124629d1a67"
     },
     "related": [
       [
@@ -2744,6 +2770,699 @@ const catalog = [
         "https://openimageio.readthedocs.io"
       ]
     ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "curv",
+    "title": "Curv",
+    "tool": "Curv",
+    "url": "https://github.com/curv3d/curv",
+    "category": "3D",
+    "prompt": "Carve a spherical reef out of a gyroid lattice.",
+    "caption": "Carve a spherical reef out of a gyroid lattice. The preview comes from the test run. The download contains the solid.stl output.",
+    "image": "media/curv.webp",
+    "file": "media/curv.stl",
+    "command": "python3 ailab.py geometry sample curv output",
+    "info": {
+      "Input": "CURV expression",
+      "Output": "solid.stl",
+      "Run time": "2.17 s · including preview",
+      "Triangles": "42924",
+      "Watertight": "True",
+      "Helpers": "curv",
+      "Download": "STL · 7,217,101 bytes",
+      "SHA-256": "83dbbac2493e3cdb56a3048b6aa04cd1fe26723d70ed304c0e79d0c90b99550b"
+    },
+    "related": [
+      [
+        "Assimp",
+        "https://www.assimp.org"
+      ],
+      [
+        "ManifoldPlus",
+        "https://github.com/hjwdzh/ManifoldPlus"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "fidget",
+    "title": "Fidget",
+    "tool": "Fidget",
+    "url": "https://github.com/mkeeter/fidget",
+    "category": "3D",
+    "prompt": "Extract a rippling ring from a signed distance field using the CPU JIT.",
+    "caption": "Extract a rippling ring from a signed distance field using the CPU JIT. The preview comes from the test run. The download contains the solid.stl output.",
+    "image": "media/fidget.webp",
+    "file": "media/fidget.stl",
+    "command": "python3 ailab.py geometry sample fidget output",
+    "info": {
+      "Input": "Rhai field",
+      "Output": "solid.stl",
+      "Run time": "0.94 s · including preview",
+      "Triangles": "29166",
+      "Watertight": "True",
+      "Helpers": "fidget-cli",
+      "Execution": "Local CPU",
+      "Download": "STL · 1,458,384 bytes",
+      "SHA-256": "f77d72b2f08551ddb895b5938a5ede5e07f532ced3d845467fa0e3aea2a8a1a5"
+    },
+    "related": [
+      [
+        "QuadriFlow",
+        "https://github.com/hjwdzh/QuadriFlow"
+      ],
+      [
+        "Assimp",
+        "https://www.assimp.org"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "splishsplash",
+    "title": "SPlisHSPlasH",
+    "tool": "SPlisHSPlasH",
+    "url": "https://github.com/InteractiveComputerGraphics/SPlisHSPlasH",
+    "category": "Motion",
+    "prompt": "Collide two blocks of fluid and export the final particle positions.",
+    "caption": "Collide two blocks of fluid and export the final particle positions. The preview comes from the test run. The download contains the particles.ply output.",
+    "image": "media/splishsplash.webp",
+    "file": "media/splishsplash.ply",
+    "command": "python3 ailab.py geometry sample splishsplash output",
+    "info": {
+      "Input": "simulation JSON",
+      "Output": "particles.ply",
+      "Run time": "5.37 s · including preview",
+      "Frames": "5",
+      "Particles": "1024",
+      "Helpers": "SPHSimulator",
+      "Download": "PLY · 12,448 bytes",
+      "SHA-256": "cdce8bb759281a9464a2dcb756987860a3167fd52157348b35c86dc8e70a4005"
+    },
+    "related": [
+      [
+        "splashsurf",
+        "https://github.com/InteractiveComputerGraphics/splashsurf"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "splashsurf",
+    "title": "splashsurf",
+    "tool": "splashsurf",
+    "url": "https://github.com/InteractiveComputerGraphics/splashsurf",
+    "category": "3D",
+    "prompt": "Reconstruct the liquid surface from a spray of simulated particles.",
+    "caption": "Reconstruct the liquid surface from a spray of simulated particles. The preview comes from the test run. The download contains the fluid.obj output.",
+    "image": "media/splashsurf.webp",
+    "file": "media/splashsurf.obj",
+    "command": "python3 ailab.py geometry sample splashsurf output",
+    "info": {
+      "Input": "PLY, VTK or BGEO particles",
+      "Output": "fluid.obj",
+      "Run time": "0.46 s · including preview",
+      "Triangles": "13208",
+      "Helpers": "splashsurf",
+      "Execution": "Local CPU",
+      "Download": "OBJ · 437,844 bytes",
+      "SHA-256": "64ed985d82172e537b488bd0e7fbaf59a08d9c9f9f130760b1605f501c29fa1c"
+    },
+    "related": [
+      [
+        "Assimp",
+        "https://www.assimp.org"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "coacd",
+    "title": "CoACD",
+    "tool": "CoACD",
+    "url": "https://github.com/SarahWeiii/CoACD",
+    "category": "3D",
+    "prompt": "Split a concave prop into convex collision hulls on the CPU.",
+    "caption": "Split a concave prop into convex collision hulls on the CPU. The preview comes from the test run. The download contains the colliders.glb output.",
+    "image": "media/coacd.webp",
+    "file": "media/coacd.glb",
+    "command": "python3 ailab.py geometry sample coacd output",
+    "info": {
+      "Input": "static mesh",
+      "Output": "colliders.glb",
+      "Run time": "4.16 s · including preview",
+      "Hulls": "7",
+      "Helpers": "python",
+      "Execution": "Local CPU",
+      "Download": "GLB · 6,560 bytes",
+      "SHA-256": "9c9b093297be93befa8aea59c6e6203198a463c44694630a0b911a6fe2713063"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "bff",
+    "title": "Boundary First Flattening",
+    "tool": "Boundary First Flattening",
+    "url": "https://github.com/GeometryCollective/boundary-first-flattening",
+    "category": "3D",
+    "prompt": "Flatten a curved canopy into UV coordinates for painting.",
+    "caption": "Flatten a curved canopy into UV coordinates for painting. The preview comes from the test run. The download contains the unwrap.obj output.",
+    "image": "media/bff.webp",
+    "file": "media/bff.obj",
+    "command": "python3 ailab.py geometry sample bff output",
+    "info": {
+      "Input": "mesh",
+      "Output": "unwrap.obj",
+      "Run time": "0.29 s · including preview",
+      "Uv count": "1369",
+      "Faces": "2592",
+      "Helpers": "bff-command-line",
+      "Execution": "Local CPU",
+      "Download": "OBJ · 140,526 bytes",
+      "SHA-256": "b94d7f957e97941c121cf725ed49bc395a50b5f72e1c26c75f5ea3dd842740f2"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "texrecon",
+    "title": "MVS-Texturing",
+    "tool": "MVS-Texturing",
+    "url": "https://github.com/nmoehrle/mvs-texturing",
+    "category": "Materials",
+    "prompt": "Project calibrated photos onto the mesh and inspect the resulting texture atlas.",
+    "caption": "Project calibrated photos onto the mesh and inspect the resulting texture atlas. The preview comes from the test run. The download contains the atlas.png output.",
+    "image": "media/texrecon.webp",
+    "file": "media/texrecon.png",
+    "command": "python3 ailab.py geometry sample texrecon output",
+    "info": {
+      "Input": "folder with mesh.ply, photos and .cam files",
+      "Output": "atlas.png",
+      "Run time": "1.25 s · including preview",
+      "Views": "2",
+      "Helpers": "texrecon",
+      "Download": "PNG · 274,469 bytes",
+      "SHA-256": "2be7dc4bb6335b114f6bc3dc864701576ecb4f4e256c111953aa4cc4df27b61c"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "splat-transform",
+    "title": "SplatTransform",
+    "tool": "SplatTransform",
+    "url": "https://github.com/playcanvas/splat-transform",
+    "category": "3D",
+    "prompt": "Rotate an orbital cloud of Gaussian splats and inspect the transformed coordinates.",
+    "caption": "Rotate an orbital cloud of Gaussian splats and inspect the transformed coordinates. The preview comes from the test run. The download contains the transformed.ply output.",
+    "image": "media/splat-transform.webp",
+    "file": "media/splat-transform.ply",
+    "command": "python3 ailab.py geometry sample splat-transform output",
+    "info": {
+      "Input": "Gaussian PLY",
+      "Output": "transformed.ply",
+      "Run time": "1.23 s · including preview",
+      "Splats": "4032",
+      "Helpers": "splat-transform",
+      "Download": "PLY · 274,590 bytes",
+      "SHA-256": "b3f1dede75a92bbd19edf53277c4dcd94b9c7590ea087a47d57678bd0a31bcab"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "manifoldplus",
+    "title": "ManifoldPlus",
+    "tool": "ManifoldPlus",
+    "url": "https://github.com/hjwdzh/ManifoldPlus",
+    "category": "3D",
+    "prompt": "Seal holes in a broken surface and verify the resulting volume.",
+    "caption": "Seal holes in a broken surface and verify the resulting volume. The preview comes from the test run. The download contains the repaired.obj output.",
+    "image": "media/manifoldplus.webp",
+    "file": "media/manifoldplus.obj",
+    "command": "python3 ailab.py geometry sample manifoldplus output",
+    "info": {
+      "Input": "triangle soup",
+      "Output": "repaired.obj",
+      "Run time": "5.65 s · including preview",
+      "Watertight": "True",
+      "Triangles": "112912",
+      "Helpers": "manifold",
+      "Execution": "Local CPU",
+      "Download": "OBJ · 3,885,642 bytes",
+      "SHA-256": "8ac48c6839881baaf3f2a31d55901ea626e2738a6336a44d8c3c28734ed3e001"
+    },
+    "related": [
+      [
+        "QuadriFlow",
+        "https://github.com/hjwdzh/QuadriFlow"
+      ],
+      [
+        "CoACD",
+        "https://github.com/SarahWeiii/CoACD"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "pinocchio",
+    "title": "Pinocchio",
+    "tool": "Pinocchio",
+    "url": "https://github.com/jingma-git/Pinocchio",
+    "category": "3D",
+    "prompt": "Attach a joint chain to a flexible robotic tail using heat weights.",
+    "caption": "Attach a joint chain to a flexible robotic tail using heat weights. The preview comes from the test run. The download contains the weights.txt output.",
+    "image": "media/pinocchio.webp",
+    "file": "media/pinocchio.txt",
+    "command": "python3 ailab.py geometry sample pinocchio output",
+    "info": {
+      "Input": "folder with mesh.obj and skeleton.txt",
+      "Output": "weights.txt",
+      "Run time": "1.4 s · including preview",
+      "Bones": "6",
+      "Weighted vertices": "386",
+      "Helpers": "attachWeights",
+      "Execution": "Local CPU",
+      "Download": "TXT · 13,714 bytes",
+      "SHA-256": "b3ff8d7dada7d2562b40d98ea2fb9c54552f8a96daed6b880fc3dd0fa094790b"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "momask",
+    "title": "MoMask",
+    "tool": "MoMask",
+    "url": "https://github.com/EricGuo5513/momask-codes",
+    "category": "Motion",
+    "prompt": "Synthesize a human walk from text and inspect the joint trajectories.",
+    "caption": "Synthesize a human walk from text and inspect the joint trajectories. The preview comes from the test run. The download contains the motion.npy output.",
+    "image": "media/momask.webp",
+    "file": "media/momask.npy",
+    "command": "python3 ailab.py geometry sample momask output",
+    "info": {
+      "Input": "text file",
+      "Output": "motion.npy",
+      "Run time": "22.81 s · including preview",
+      "Joints": "22",
+      "Frames": "64",
+      "Seed": "3407",
+      "Helpers": "python",
+      "Execution": "Local CPU",
+      "Download": "NPY · 17,024 bytes",
+      "SHA-256": "f59d3e623ab7f296b50455355ad03dfa688130447536569d06a4132a32e67e20"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "cables",
+    "title": "cables.gl",
+    "tool": "cables.gl",
+    "url": "https://github.com/cables-gl/cables",
+    "category": "Design",
+    "prompt": "Trace the cables.gl Lissajous operator as a luminous interference ribbon.",
+    "caption": "Trace the cables.gl Lissajous operator as a luminous interference ribbon. The preview comes from the test run. The download contains the print.png output.",
+    "image": "media/cables.webp",
+    "file": "media/cables.png",
+    "command": "python3 ailab.py geometry sample cables output",
+    "info": {
+      "Input": "trusted local JS",
+      "Output": "print.png",
+      "Run time": "7.85 s · including preview",
+      "Width": "900",
+      "Height": "900",
+      "Helpers": "node",
+      "Download": "PNG · 344,759 bytes",
+      "SHA-256": "ff47afb63ba01c5c079081eade104d17cad65cb834c1c387b6850f1cc3ee9bcf"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "p5",
+    "title": "p5.js",
+    "tool": "p5.js",
+    "url": "https://github.com/processing/p5.js",
+    "category": "Design",
+    "prompt": "Paint a sun setting over ridges with seeded noise.",
+    "caption": "Paint a sun setting over ridges with seeded noise. The preview comes from the test run. The download contains the print.png output.",
+    "image": "media/p5.webp",
+    "file": "media/p5.png",
+    "command": "python3 ailab.py geometry sample p5 output",
+    "info": {
+      "Input": "trusted local JS",
+      "Output": "print.png",
+      "Run time": "3.36 s · including preview",
+      "Width": "900",
+      "Height": "900",
+      "Helpers": "node",
+      "Download": "PNG · 559,472 bytes",
+      "SHA-256": "0048af483898c521ae4987fae7c97c688e5721d4d6e30da05fad768d4c6c8275"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "paper",
+    "title": "Paper.js",
+    "tool": "Paper.js",
+    "url": "https://github.com/paperjs/paper.js",
+    "category": "Design",
+    "prompt": "Cut crescents from offset circles to make a tile pattern.",
+    "caption": "Cut crescents from offset circles to make a tile pattern. The preview comes from the test run. The download contains the print.svg output.",
+    "image": "media/paper.webp",
+    "file": "media/paper.svg",
+    "command": "python3 ailab.py geometry sample paper output",
+    "info": {
+      "Input": "trusted local JS",
+      "Output": "print.svg",
+      "Run time": "1.9 s · including preview",
+      "Width": "900",
+      "Height": "900",
+      "Helpers": "node → inkscape",
+      "Download": "SVG · 28,271 bytes",
+      "SHA-256": "2c5c11e486a64ba1d628f3515cba91e17b9fc3743089478eb064d4d22cbb4316"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "canvas-sketch",
+    "title": "canvas-sketch",
+    "tool": "canvas-sketch",
+    "url": "https://github.com/mattdesl/canvas-sketch",
+    "category": "Design",
+    "prompt": "Fan hundreds of curved silk threads into six petals.",
+    "caption": "Fan hundreds of curved silk threads into six petals. The preview comes from the test run. The download contains the print.png output.",
+    "image": "media/canvas-sketch.webp",
+    "file": "media/canvas-sketch.png",
+    "command": "python3 ailab.py geometry sample canvas-sketch output",
+    "info": {
+      "Input": "trusted local JS",
+      "Output": "print.png",
+      "Run time": "1.07 s · including preview",
+      "Width": "900",
+      "Height": "900",
+      "Helpers": "node",
+      "Download": "PNG · 867,181 bytes",
+      "SHA-256": "68ec02101f0b5aad514f01be2f5e86e7553eec7c43e56525c5ca773d1b0c0ec2"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "thi-ng",
+    "title": "thi.ng/geom",
+    "tool": "thi.ng/geom",
+    "url": "https://github.com/thi-ng/umbrella",
+    "category": "Design",
+    "prompt": "Arrange a thousand geometric seeds in a golden-angle mosaic.",
+    "caption": "Arrange a thousand geometric seeds in a golden-angle mosaic. The preview comes from the test run. The download contains the print.svg output.",
+    "image": "media/thi-ng.webp",
+    "file": "media/thi-ng.svg",
+    "command": "python3 ailab.py geometry sample thi-ng output",
+    "info": {
+      "Input": "trusted local JS",
+      "Output": "print.svg",
+      "Run time": "1.48 s · including preview",
+      "Width": "900",
+      "Height": "900",
+      "Helpers": "node → inkscape",
+      "Download": "SVG · 161,480 bytes",
+      "SHA-256": "090f666e3b69ab307d456bd6ea1bdd82a226fa6e1a80f626654b3b375a5085e8"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "three",
+    "title": "Three.js",
+    "tool": "Three.js",
+    "url": "https://github.com/mrdoob/three.js",
+    "category": "3D",
+    "prompt": "Export a twisted glass staircase from a procedural scene.",
+    "caption": "Export a twisted glass staircase from a procedural scene. The preview comes from the test run. The download contains the helix.glb output.",
+    "image": "media/three.webp",
+    "file": "media/three.glb",
+    "command": "python3 ailab.py geometry sample three output",
+    "info": {
+      "Input": "trusted local JS",
+      "Output": "helix.glb",
+      "Run time": "2.67 s · including preview",
+      "Triangles": "432",
+      "Helpers": "node",
+      "Download": "GLB · 72,052 bytes",
+      "SHA-256": "bfef383fbcbaa3a60001b674561bcb7e251a73a7b376e80a42f959d9016fdc0e"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "motion-canvas",
+    "title": "Motion Canvas",
+    "tool": "Motion Canvas",
+    "url": "https://github.com/motion-canvas/motion-canvas",
+    "category": "Motion",
+    "prompt": "Animate a wave of rotating rounded bars with a two-second generator.",
+    "caption": "Animate a wave of rotating rounded bars with a two-second generator. The preview comes from the test run. The download contains the motion.mp4 output.",
+    "image": "media/motion-canvas.webp",
+    "file": "media/motion-canvas.mp4",
+    "command": "python3 ailab.py geometry sample motion-canvas output",
+    "info": {
+      "Input": "trusted local JS",
+      "Output": "motion.mp4",
+      "Run time": "2.48 s · including preview",
+      "Frames": "48",
+      "Drift": "23.01",
+      "Helpers": "node → ffmpeg",
+      "Download": "MP4 · 141,748 bytes",
+      "SHA-256": "029b6f832381079888a357b8f24b327c2f6640169cf451a49cef6a125ba6be43"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "jscad",
+    "title": "JSCAD",
+    "tool": "JSCAD",
+    "url": "https://github.com/jscad/OpenJSCAD.org",
+    "category": "3D",
+    "prompt": "Subtract fourteen slots and a spindle bore from an impeller.",
+    "caption": "Subtract fourteen slots and a spindle bore from an impeller. The preview comes from the test run. The download contains the impeller.stl output.",
+    "image": "media/jscad.webp",
+    "file": "media/jscad.stl",
+    "command": "python3 ailab.py geometry sample jscad output",
+    "info": {
+      "Input": "trusted local JS",
+      "Output": "impeller.stl",
+      "Run time": "1.18 s · including preview",
+      "Triangles": "1608",
+      "Helpers": "node",
+      "Download": "STL · 80,484 bytes",
+      "SHA-256": "81d8c10a66b4cbd0f4e343936d45de13e9344d6a400ada09b3c9620bf5776fc2"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "nannou",
+    "title": "Nannou",
+    "tool": "Nannou",
+    "url": "https://github.com/nannou-org/nannou",
+    "category": "Design",
+    "prompt": "Draw 290 translucent contours as a flowing aurora with wgpu.",
+    "caption": "Draw 290 translucent contours as a flowing aurora with wgpu. The preview comes from the test run. The download contains the print.png output.",
+    "image": "media/nannou.webp",
+    "file": "media/nannou.png",
+    "command": "python3 ailab.py geometry sample nannou output",
+    "info": {
+      "Input": "compiled Rust sketch",
+      "Output": "print.png",
+      "Run time": "9.62 s · including preview",
+      "Width": "850",
+      "Height": "850",
+      "Helpers": "xvfb-run",
+      "Download": "PNG · 309,772 bytes",
+      "SHA-256": "b1e6acbd95be7529cc4d1ca73cc9328ff57d3bc1eaad73333106227760b7c247"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "openrndr",
+    "title": "OPENRNDR",
+    "tool": "OPENRNDR",
+    "url": "https://github.com/openrndr/openrndr",
+    "category": "Design",
+    "prompt": "Weave two curves into a dual-color string sculpture using OPENRNDR contours.",
+    "caption": "Weave two curves into a dual-color string sculpture using OPENRNDR contours. The preview comes from the test run. The download contains the weave.svg output.",
+    "image": "media/openrndr.webp",
+    "file": "media/openrndr.svg",
+    "command": "python3 ailab.py geometry sample openrndr output",
+    "info": {
+      "Input": "Java sketch",
+      "Output": "weave.svg",
+      "Run time": "2.75 s · including preview",
+      "Width": "900",
+      "Height": "900",
+      "Helpers": "java → inkscape",
+      "Download": "SVG · 39,587 bytes",
+      "SHA-256": "a4dbf58979624d5292465a60c96c48c08d36d4889cabb6a480a08f7953cfbcac"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "coldtype",
+    "title": "Coldtype",
+    "tool": "Coldtype",
+    "url": "https://github.com/coldtype/coldtype",
+    "category": "Design",
+    "prompt": "Stack the word ECHO in seven increasingly wide lines of outlined type.",
+    "caption": "Stack the word ECHO in seven increasingly wide lines of outlined type. The preview comes from the test run. The download contains the letters.svg output.",
+    "image": "media/coldtype.webp",
+    "file": "media/coldtype.svg",
+    "command": "python3 ailab.py geometry sample coldtype output",
+    "info": {
+      "Input": "Python typography",
+      "Output": "letters.svg",
+      "Run time": "2.65 s · including preview",
+      "Width": "900",
+      "Height": "760",
+      "Helpers": "python → inkscape",
+      "Download": "SVG · 10,199 bytes",
+      "SHA-256": "6008fd6a998ab8fb3d41f4600bba133177f14c34963d3b1f7466bb71f98d8923"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "vsketch",
+    "title": "vsketch",
+    "tool": "vsketch",
+    "url": "https://github.com/abey79/vsketch",
+    "category": "Design",
+    "prompt": "Plot the contour of a migrating mountain in two pen layers.",
+    "caption": "Plot the contour of a migrating mountain in two pen layers. The preview comes from the test run. The download contains the summit.svg output.",
+    "image": "media/vsketch.webp",
+    "file": "media/vsketch.svg",
+    "command": "python3 ailab.py geometry sample vsketch output",
+    "info": {
+      "Input": "Python plotter sketch",
+      "Output": "summit.svg",
+      "Run time": "4.71 s · including preview",
+      "Width": "900",
+      "Height": "900",
+      "Helpers": "python → inkscape",
+      "Download": "SVG · 108,442 bytes",
+      "SHA-256": "2721980083abf302c225fb58ccbd3d16c2d5ea9e791d07c0578131090cac2c1c"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "drawbot",
+    "title": "DrawBot Skia",
+    "tool": "DrawBot Skia",
+    "url": "https://github.com/typemytype/drawbot",
+    "category": "Design",
+    "prompt": "Draw a radial sunburst poster on warm paper with the Skia port.",
+    "caption": "Draw a radial sunburst poster on warm paper with the Skia port. The preview comes from the test run. The download contains the poster.png output.",
+    "image": "media/drawbot.webp",
+    "file": "media/drawbot.png",
+    "command": "python3 ailab.py geometry sample drawbot output",
+    "info": {
+      "Input": "Python drawing",
+      "Output": "poster.png",
+      "Run time": "0.52 s · including preview",
+      "Width": "900",
+      "Height": "900",
+      "Helpers": "python",
+      "Download": "PNG · 95,804 bytes",
+      "SHA-256": "2a161743ca29ead20b903a5880c12599dfa48ac890aafae2065748119620100c"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "build123d",
+    "title": "build123d",
+    "tool": "build123d",
+    "url": "https://github.com/gumyr/build123d",
+    "category": "3D",
+    "prompt": "Machine a hexagonal pavilion with six posts and a central bore.",
+    "caption": "Machine a hexagonal pavilion with six posts and a central bore. The preview comes from the test run. The download contains the pavilion.step output.",
+    "image": "media/build123d.webp",
+    "file": "media/build123d.step",
+    "command": "python3 ailab.py geometry sample build123d output",
+    "info": {
+      "Input": "Python CAD",
+      "Output": "pavilion.step",
+      "Run time": "5.17 s · including preview",
+      "Triangles": "7310",
+      "Helpers": "python",
+      "Download": "STEP · 239,586 bytes",
+      "SHA-256": "f55e1a1b7edc4997160eafdb77c500d6c87efd908af3e07da41cd7cfe5189d71"
+    },
+    "related": [
+      [
+        "Assimp",
+        "https://www.assimp.org"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "effectcraft",
+    "title": "EffectCraft",
+    "tool": "EffectCraft",
+    "url": "https://github.com/storytold/effectcraft",
+    "category": "Design",
+    "prompt": "Composite a solar eclipse using native shape layers and an editable project.",
+    "caption": "Composite a solar eclipse using native shape layers and an editable project. The preview comes from the test run. The download contains the eclipse.png output.",
+    "image": "media/effectcraft.webp",
+    "file": "media/effectcraft.png",
+    "command": "python3 ailab.py geometry sample effectcraft output",
+    "info": {
+      "Input": "JSON command list",
+      "Output": "eclipse.png",
+      "Run time": "0.27 s · including preview",
+      "Width": "800",
+      "Height": "800",
+      "Helpers": "effectcraft-cli",
+      "Download": "PNG · 46,056 bytes",
+      "SHA-256": "e8ea18b863107fca5560d3899b83f7e64fb9698b8abf6eadd456cbbe1a270c31"
+    },
+    "related": [],
     "crop": false,
     "pair": true
   }
