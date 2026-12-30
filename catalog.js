@@ -5490,7 +5490,7 @@ const catalog = [
       "Status": "Complete · Windows",
       "Input": "scan.wav",
       "Audio": "44100 Hz · -10.02 LUFS",
-      "Download": "OGG · 44,442 bytes",
+      "Download": "OGG · 44,412 bytes",
       "SHA-256": "fa46a88953f92c9f313ff39ade315583c3021277420fed232e25392cece17b0c"
     },
     "related": [],
