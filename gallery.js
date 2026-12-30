@@ -31,10 +31,10 @@ function show(t){
  const data=Object.entries(t.info).map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('');
  $('section').textContent=t.category+' / '+ext(t);
  const video=movie(t)?'<video controls playsinline preload="metadata" poster="'+t.image+'" src="'+t.file+'"></video>':'';
- $('body').innerHTML=video+(!video||t.pair?'<img src="'+t.image+'" alt="'+esc(t.caption)+'">':'')+(sound(t)?audio(t):'')+'<div class="details"><div class="title"><h2 id="dTitle">'+esc(t.title)+'</h2>'+star(t)+'</div><p>'+esc(t.caption)+'</p><div class="prompt"><span class="mono">Example prompt</span>'+esc(t.prompt)+'</div><div class="actions"><a class="primary" download href="'+t.file+'">Download '+ext(t).toUpperCase()+' ↓</a><button id="copy">Copy prompt</button><button id="share">Copy link</button></div><dl><dt>Tool</dt><dd>'+link(t.url,t.tool)+'</dd>'+data+(t.related?.length?'<dt>Related tools</dt><dd>'+t.related.map(x=>link(x[1],x[0])).join(' · ')+'</dd>':'')+'</dl><span class="mono">Local command</span><code>'+esc(t.command)+'</code></div>';
+ $('body').innerHTML=video+(!video||t.pair?'<img src="'+t.image+'" alt="'+esc(t.caption)+'">':'')+(sound(t)?audio(t):'')+'<div class="details"><div class="title"><h2 id="dTitle">'+esc(t.title)+'</h2>'+star(t)+'</div><p>'+esc(t.caption)+'</p><div class="prompt"><span class="mono">Example prompt</span>'+esc(t.prompt)+'</div><div class="actions"><a class="primary" download href="'+t.file+'">Download '+ext(t).toUpperCase()+' ↓</a><button id="copy">Copy prompt</button><button id="cmd">Copy command</button><button id="share">Copy link</button></div><dl><dt>Tool</dt><dd>'+link(t.url,t.tool)+'</dd>'+data+(t.related?.length?'<dt>Related tools</dt><dd>'+t.related.map(x=>link(x[1],x[0])).join(' · ')+'</dd>':'')+'</dl><span class="mono">Local command</span><code>'+esc(t.command)+'</code></div>';
  current=t.id;
  $('detail').showModal();$('detail').scrollTop=0;
- for(const [id,value] of [['copy',t.prompt],['share',location.href]])$(id).onclick=async()=>{
+ for(const [id,value] of [['copy',t.prompt],['cmd',t.command],['share',location.href]])$(id).onclick=async()=>{
   const b=$(id),label=b.textContent;
   try{await navigator.clipboard.writeText(value);b.textContent='Copied';setTimeout(()=>b.textContent=label,1400)}
   catch{window.prompt('Copy this text',value)}
@@ -71,14 +71,14 @@ $('flows').onclick=e=>{e.preventDefault();reset('Workflows');$('index').scrollIn
 $('browse').onclick=e=>{e.preventDefault();reset();$('index').scrollIntoView()};
 $('saved').onclick=()=>{reset('All',!favorites);$('index').scrollIntoView()};
 document.addEventListener('keydown',e=>{if(e.key=='/'&&!current&&document.activeElement!==$('q')){e.preventDefault();$('q').focus()}if(e.key==="Enter"&&document.activeElement===$("q"))$('index').scrollIntoView()});
-const featured=['neon','patina','warden','hound'].map(id=>index.get(id)).filter(Boolean);
+const featured=['abyss-pack','dock-pack','alpine-pack','neon','patina','warden','hound'].map(id=>index.get(id)).filter(Boolean);
 function feature(delta){
  slide=(slide+delta+featured.length)%featured.length;
  const t=featured[slide]||catalog[0];
  $('cover').innerHTML='<img src="'+t.image+'" alt="'+esc(t.title)+'">';
  $('cover').dataset.open=t.id;
  $('issue').textContent='Spotlight  /  0'+(slide+1)+' of 0'+featured.length;
- $('featureTitle').textContent=t.title+'  ·  Blender';
+ $('featureTitle').textContent=t.title+'  ·  '+(movie(t)?'Three.js + Csound':'Blender');
 }
 $('total').textContent=catalog.length;$('prev').onclick=()=>feature(-1);$('next').onclick=()=>feature(1);
 feature(0);draw();addEventListener('hashchange',route);route();

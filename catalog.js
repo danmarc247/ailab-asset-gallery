@@ -1,5 +1,363 @@
 const catalog = [
   {
+    "id": "abyss-pack",
+    "title": "Bathyscope",
+    "tool": "Three.js + Csound",
+    "url": "https://github.com/mrdoob/three.js",
+    "category": "Workflows",
+    "prompt": "Animate a diving robot from one concept with light shafts and sonar.",
+    "caption": "Local FLUX and TRELLIS.2 turn a diving robot concept into a 3D character. A shader lights the deep sea. The sonar rings and the Csound pings share the same timeline.",
+    "image": "media/abyss-pack.webp",
+    "file": "media/abyss-pack.mp4",
+    "command": "python3 ailab.py make diver output",
+    "info": {
+      "Input": "JSON source",
+      "Output": "diver.zip",
+      "Run time": "51.55 s · including preview",
+      "Flux-image": "verified local model output",
+      "Trellis-model": "verified local model output",
+      "Frames": "144",
+      "Drift": "16.31",
+      "Seconds": "6",
+      "Renderer": "Three.js · offline Chromium",
+      "Audio": "Csound · stereo 48 kHz",
+      "Helpers": "python3 → gltf-transform → node → blender → gltfpack → glslc → spirv-val → spirv-cross → xvfb-run → oiiotool → ktx → csound → esbuild → ffmpeg → ffprobe",
+      "Alias": "diver",
+      "Pipeline": "FLUX → TRELLIS.2 → glTF Transform → gltfpack → Shaderc → Cinder → KTX-Software → Three.js → Csound → FFmpeg",
+      "Edit starter": "python3 ailab.py make copy diver diver.json",
+      "Local kit": "Offline Three.js scene, GLB model, KTX2 texture, WAV, Csound score, contact sheet and MP4",
+      "Public sample": "MP4 · 1152 × 648 · 24 fps · stereo",
+      "Download": "MP4 · 4,269,359 bytes",
+      "SHA-256": "6765eb679dacc397efed82fad161a58f685cf387364a923611ea8ca8a4acc5ba"
+    },
+    "related": [
+      [
+        "FLUX",
+        "https://blackforestlabs.ai"
+      ],
+      [
+        "TRELLIS.2",
+        "https://github.com/microsoft/TRELLIS.2"
+      ],
+      [
+        "glTF Transform",
+        "https://gltf-transform.dev"
+      ],
+      [
+        "gltfpack",
+        "https://meshoptimizer.org/gltf"
+      ],
+      [
+        "Shaderc",
+        "https://github.com/google/shaderc"
+      ],
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ],
+      [
+        "KTX-Software",
+        "https://github.com/KhronosGroup/KTX-Software"
+      ],
+      [
+        "Three.js",
+        "https://github.com/mrdoob/three.js"
+      ],
+      [
+        "Csound",
+        "https://csound.com"
+      ],
+      [
+        "FFmpeg",
+        "https://ffmpeg.org"
+      ]
+    ],
+    "crop": false,
+    "pair": false
+  },
+  {
+    "id": "dock-pack",
+    "title": "Launch bay",
+    "tool": "Three.js + Csound",
+    "url": "https://github.com/mrdoob/three.js",
+    "category": "Workflows",
+    "prompt": "Build a spaceship launch kit with a starfield, a 3D ship, engine sounds and a trailer.",
+    "caption": "An OpenSCAD hull gets a Blender cockpit and engines. Three.js flies the ship across a Cinder-rendered starfield with an original Csound engine sweep.",
+    "image": "media/dock-pack.webp",
+    "file": "media/dock-pack.mp4",
+    "command": "python3 ailab.py make launch output",
+    "info": {
+      "Input": "SCAD source",
+      "Output": "launch.zip",
+      "Run time": "30.0 s · including preview",
+      "Pipeline": "OpenSCAD → Blender → gltfpack → Shaderc → SPIRV-Cross → Cinder → KTX-Software → Three.js → Csound → FFmpeg",
+      "Frames": "144",
+      "Drift": "22.15",
+      "Seconds": "6",
+      "Renderer": "Three.js · offline Chromium",
+      "Audio": "Csound · stereo 48 kHz",
+      "Helpers": "openscad → blender → gltfpack → node → glslc → spirv-val → spirv-cross → xvfb-run → oiiotool → ktx → csound → esbuild → ffmpeg → ffprobe",
+      "Alias": "launch",
+      "Edit starter": "python3 ailab.py make copy launch ship.scad",
+      "Local kit": "Offline Three.js scene, GLB model, KTX2 texture, WAV, Csound score, contact sheet and MP4",
+      "Public sample": "MP4 · 1152 × 648 · 24 fps · stereo",
+      "Download": "MP4 · 2,327,871 bytes",
+      "SHA-256": "d337690d59821c6d6ca50755e79874064ff4f8f9c72fefcc67379a32420d582f"
+    },
+    "related": [
+      [
+        "OpenSCAD",
+        "https://openscad.org"
+      ],
+      [
+        "Blender",
+        "https://www.blender.org"
+      ],
+      [
+        "gltfpack",
+        "https://meshoptimizer.org/gltf"
+      ],
+      [
+        "Shaderc",
+        "https://github.com/google/shaderc"
+      ],
+      [
+        "SPIRV-Cross",
+        "https://github.com/KhronosGroup/SPIRV-Cross"
+      ],
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ],
+      [
+        "KTX-Software",
+        "https://github.com/KhronosGroup/KTX-Software"
+      ],
+      [
+        "Three.js",
+        "https://github.com/mrdoob/three.js"
+      ],
+      [
+        "Csound",
+        "https://csound.com"
+      ],
+      [
+        "FFmpeg",
+        "https://ffmpeg.org"
+      ]
+    ],
+    "crop": false,
+    "pair": false
+  },
+  {
+    "id": "alpine-pack",
+    "title": "Last ascent",
+    "tool": "Three.js + Csound",
+    "url": "https://github.com/mrdoob/three.js",
+    "category": "Workflows",
+    "prompt": "Make an alpine title sequence with a moving train, 3D lettering and track sounds.",
+    "caption": "A locally animated mountain railway passes under an extruded Coldtype title. The still becomes a reflection map for the gold lettering. Csound adds the wheels and whistle.",
+    "image": "media/alpine-pack.webp",
+    "file": "media/alpine-pack.mp4",
+    "command": "python3 ailab.py make rail output",
+    "info": {
+      "Input": "JSON source",
+      "Output": "alpine.zip",
+      "Run time": "55.29 s · including preview",
+      "Pipeline": "FLUX → LTX → Coldtype → Inkscape → Blender → gltfpack → KTX-Software → Three.js → Csound → FFmpeg",
+      "Flux-image": "verified local model output",
+      "Ltx-animate": "verified local model output",
+      "Frames": "144",
+      "Drift": "30.16",
+      "Seconds": "6",
+      "Renderer": "Three.js · offline Chromium",
+      "Audio": "Csound · stereo 48 kHz",
+      "Helpers": "python3 → python → inkscape → blender → gltfpack → node → oiiotool → ktx → csound → esbuild → ffmpeg → ffprobe",
+      "Alias": "rail",
+      "Edit starter": "python3 ailab.py make copy rail rail.json",
+      "Local kit": "Offline Three.js scene, GLB model, KTX2 texture, WAV, Csound score, contact sheet and MP4",
+      "Public sample": "MP4 · 1152 × 648 · 24 fps · stereo",
+      "Download": "MP4 · 3,847,404 bytes",
+      "SHA-256": "a41291eee1a19e318f7ac171e70d734ddaf617c19dd1abeb767a35d0d634c4d0"
+    },
+    "related": [
+      [
+        "FLUX",
+        "https://blackforestlabs.ai"
+      ],
+      [
+        "LTX",
+        "https://github.com/Lightricks/LTX-2"
+      ],
+      [
+        "Coldtype",
+        "https://github.com/coldtype/coldtype"
+      ],
+      [
+        "Inkscape",
+        "https://inkscape.org"
+      ],
+      [
+        "Blender",
+        "https://www.blender.org"
+      ],
+      [
+        "gltfpack",
+        "https://meshoptimizer.org/gltf"
+      ],
+      [
+        "KTX-Software",
+        "https://github.com/KhronosGroup/KTX-Software"
+      ],
+      [
+        "Three.js",
+        "https://github.com/mrdoob/three.js"
+      ],
+      [
+        "Csound",
+        "https://csound.com"
+      ],
+      [
+        "FFmpeg",
+        "https://ffmpeg.org"
+      ]
+    ],
+    "crop": false,
+    "pair": false
+  },
+  {
+    "id": "rose-window",
+    "title": "Rose window",
+    "tool": "SVG + Inkscape + KTX-Software",
+    "url": "https://www.w3.org/TR/SVG2/",
+    "category": "Workflows",
+    "prompt": "Cut a stained glass rose window into a game texture.",
+    "caption": "A polar SVG design becomes an illuminated rosette. Inkscape rasterizes the glass and KTX builds a texture with mipmaps.",
+    "image": "media/rose-window.webp",
+    "file": "media/rose-window.ktx2",
+    "command": "python3 ailab.py make rose output",
+    "info": {
+      "Input": "JSON source",
+      "Output": "window.ktx2",
+      "Run time": "1.22 s · including preview",
+      "Pipeline": "SVG → Inkscape → KTX-Software",
+      "Helpers": "inkscape → ktx",
+      "Alias": "rose",
+      "Edit starter": "python3 ailab.py make copy rose rose.json",
+      "Download": "KTX2 · 4,194,780 bytes",
+      "SHA-256": "1e5acb1ed621ee0e8e2b4e5fa71c6655f6241582ccb75ca042981f44ed35364f"
+    },
+    "related": [
+      [
+        "SVG",
+        "https://www.w3.org/TR/SVG2/"
+      ],
+      [
+        "Inkscape",
+        "https://inkscape.org"
+      ],
+      [
+        "KTX-Software",
+        "https://github.com/KhronosGroup/KTX-Software"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "lunar-print",
+    "title": "Moon phase",
+    "tool": "Mitsuba 3 + Coldtype + Inkscape + OpenImageIO",
+    "url": "https://www.mitsuba-renderer.org",
+    "category": "Workflows",
+    "prompt": "Typeset an exhibition poster around a physically rendered lunar installation.",
+    "caption": "Mitsuba lights the moons. Coldtype and Inkscape supply a transparent type layer. OpenImageIO composites the print.",
+    "image": "media/lunar-print.webp",
+    "file": "media/lunar-print.png",
+    "command": "python3 ailab.py make moon output",
+    "info": {
+      "Input": "XML source",
+      "Output": "print.png",
+      "Run time": "8.99 s · including preview",
+      "Pipeline": "Mitsuba 3 → Coldtype → Inkscape → OpenImageIO",
+      "Helpers": "mitsuba → oiiotool → python → inkscape",
+      "Alias": "moon",
+      "Edit starter": "python3 ailab.py make copy moon moons.xml",
+      "Download": "PNG · 516,380 bytes",
+      "SHA-256": "d4b5a4321c8573955c5a8dee1791e20b2610d82459b25865a54ed847564b6df1"
+    },
+    "related": [
+      [
+        "Mitsuba 3",
+        "https://www.mitsuba-renderer.org"
+      ],
+      [
+        "Coldtype",
+        "https://github.com/coldtype/coldtype"
+      ],
+      [
+        "Inkscape",
+        "https://inkscape.org"
+      ],
+      [
+        "OpenImageIO",
+        "https://openimageio.readthedocs.io"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "light-sweep",
+    "title": "Headland",
+    "tool": "Shaderc + SPIRV-Tools + SPIRV-Cross + Cinder + FFmpeg",
+    "url": "https://github.com/google/shaderc",
+    "category": "Workflows",
+    "prompt": "Loop a lighthouse beam across a coastal night sky.",
+    "caption": "A rotating lighthouse beam runs through Shaderc and SPIRV-Tools. SPIRV-Cross hands the optimized shader to Cinder for the final loop.",
+    "image": "media/light-sweep.webp",
+    "file": "media/light-sweep.mp4",
+    "command": "python3 ailab.py make beacon output",
+    "info": {
+      "Input": "FRAG source",
+      "Output": "loop.mp4",
+      "Run time": "7.36 s · including preview",
+      "Pipeline": "Shaderc → SPIRV-Tools → SPIRV-Cross → Cinder → FFmpeg",
+      "Frames": "72",
+      "Drift": "9.92",
+      "Fps": "24",
+      "Helpers": "glslc → spirv-opt → spirv-val → spirv-cross → xvfb-run → ffmpeg",
+      "Alias": "beacon",
+      "Edit starter": "python3 ailab.py make copy beacon headland.frag",
+      "Download": "MP4 · 352,203 bytes",
+      "SHA-256": "f115b27d19a92e6c19d6a9e529c35e612a65e7df86586dc685afad9ded9580b1"
+    },
+    "related": [
+      [
+        "Shaderc",
+        "https://github.com/google/shaderc"
+      ],
+      [
+        "SPIRV-Tools",
+        "https://github.com/KhronosGroup/SPIRV-Tools"
+      ],
+      [
+        "SPIRV-Cross",
+        "https://github.com/KhronosGroup/SPIRV-Cross"
+      ],
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ],
+      [
+        "FFmpeg",
+        "https://ffmpeg.org"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
     "id": "quicksilver",
     "title": "Quicksilver",
     "tool": "SPlisHSPlasH + splashsurf + Blender + gltfpack",
@@ -9,7 +367,7 @@ const catalog = [
     "caption": "Two streams collide in SPlisHSPlasH. splashsurf reconstructs the last particle cache, Blender renders the metallic surface and gltfpack packs the result.",
     "image": "media/quicksilver.webp",
     "file": "media/quicksilver.glb",
-    "command": "python3 ailab.py geometry ask \"Freeze a collision of liquid metal into a 3D game prop\" output",
+    "command": "python3 ailab.py make splash output",
     "info": {
       "Input": "JSON source",
       "Output": "packed.glb",
@@ -21,6 +379,8 @@ const catalog = [
       "Triangles": "48624",
       "Warnings": "0",
       "Helpers": "SPHSimulator → splashsurf → blender → gltfpack → node",
+      "Alias": "splash",
+      "Edit starter": "python3 ailab.py make copy splash crash.json",
       "Download": "GLB · 585,160 bytes",
       "SHA-256": "a121030a89acac3e1ccc300850bdc6b00bd3a5516269c087c40cf8e1feff176f"
     },
@@ -55,13 +415,15 @@ const catalog = [
     "caption": "p5.js draws the railway. Coldtype sets the title, Inkscape rasterizes the vector lettering and OpenImageIO composites the print.",
     "image": "media/night-train.webp",
     "file": "media/night-train.png",
-    "command": "python3 ailab.py geometry ask \"Print a celestial railway poster in two inks\" output",
+    "command": "python3 ailab.py make poster output",
     "info": {
       "Input": "CJS source",
       "Output": "poster.png",
       "Run time": "7.59 s · including preview",
       "Pipeline": "p5.js → Coldtype → Inkscape → OpenImageIO",
       "Helpers": "node → python → inkscape → oiiotool",
+      "Alias": "poster",
+      "Edit starter": "python3 ailab.py make copy poster train.cjs",
       "Download": "PNG · 221,753 bytes",
       "SHA-256": "e20ec00f90be9d2be330c7ac468797210d7f2653036c5600e28585166f31871b"
     },
@@ -106,6 +468,7 @@ const catalog = [
       "Bytes": "2488",
       "Helpers": "glslc → spirv-val → spirv-cross → xvfb-run",
       "Source": "marble.frag",
+      "Alias": "glsl",
       "Download": "SPV · 2,488 bytes",
       "SHA-256": "6c835dae5c950fd1cc89db3dcc4feecf3aad0954790a654f338ef84d479093fd"
     },
@@ -201,7 +564,7 @@ const catalog = [
     "caption": "Fidget extracts two braided distance fields and a central sphere. Blender adds the violet coating and studio lighting. gltfpack compresses the GLB.",
     "image": "media/pearl.webp",
     "file": "media/pearl.glb",
-    "command": "python3 ailab.py geometry ask \"Sculpt a violet pearl in two interlocking waves\" output",
+    "command": "python3 ailab.py make gem output",
     "info": {
       "Input": "RHAI source",
       "Output": "packed.glb",
@@ -213,6 +576,8 @@ const catalog = [
       "Triangles": "204204",
       "Warnings": "0",
       "Helpers": "fidget-cli → blender → gltfpack → node",
+      "Alias": "gem",
+      "Edit starter": "python3 ailab.py make copy gem pearl.rhai",
       "Download": "GLB · 3,677,160 bytes",
       "SHA-256": "6075b13fbeabed8343318de4ecfa938d4fb0f4b2c31cee87637905b388d3f26f"
     },
@@ -308,7 +673,7 @@ const catalog = [
     "caption": "Csound synthesizes an original stereo sonar signal. FFmpeg plots its left and right channels on an oscilloscope and synchronizes the video.",
     "image": "media/sonar.webp",
     "file": "media/sonar.mp4",
-    "command": "python3 ailab.py geometry ask \"Animate a deep sonar pulse with synchronized sound\" output",
+    "command": "python3 ailab.py make ping output",
     "info": {
       "Input": "CSD source",
       "Output": "signal.mp4",
@@ -317,6 +682,8 @@ const catalog = [
       "Frames": "179",
       "Drift": "22.3",
       "Helpers": "csound → ffmpeg → ffprobe",
+      "Alias": "ping",
+      "Edit starter": "python3 ailab.py make copy ping pulse.csd",
       "Download": "MP4 · 8,997,807 bytes",
       "SHA-256": "decf1fd8edef85ca293333103254f5b4101d1918df4b56c2fe8ca8b39e6db3c9"
     },
@@ -343,7 +710,7 @@ const catalog = [
     "caption": "OpenSCAD sweeps the turbine blades. Blender bevels the edges and renders the brass finish. gltfpack prepares a validated game mesh.",
     "image": "media/aperture.webp",
     "file": "media/aperture.glb",
-    "command": "python3 ailab.py geometry ask \"Machine a brass turbine for a starship engine\" output",
+    "command": "python3 ailab.py make fan output",
     "info": {
       "Input": "SCAD source",
       "Output": "packed.glb",
@@ -355,6 +722,8 @@ const catalog = [
       "Triangles": "55260",
       "Warnings": "0",
       "Helpers": "openscad → blender → gltfpack → node",
+      "Alias": "fan",
+      "Edit starter": "python3 ailab.py make copy fan aperture.scad",
       "Download": "GLB · 669,892 bytes",
       "SHA-256": "dc25a2c60b60d3535925d75fe5e3dc3ab9ad8a5f018de764384d09d2d464144b"
     },
@@ -2514,6 +2883,7 @@ const catalog = [
       "Weighted": "18206",
       "Bones": "52",
       "Helpers": "python → blender",
+      "Alias": "rig",
       "Download": "FBX · 1,282,380 bytes",
       "SHA-256": "1c468225aae8f664b0638c94000574c5741de21a0e582cc8ab4be87538a3a527"
     },
@@ -2543,6 +2913,7 @@ const catalog = [
       "Run time": "146.31 s · including preview",
       "Bones": "34",
       "Helpers": "python",
+      "Alias": "bones",
       "Download": "TXT · 2,421 bytes",
       "SHA-256": "f05fa36076ffc190c4bba26011e62c2d9704458e647b032bf986804e239f0628"
     },
@@ -2763,6 +3134,7 @@ const catalog = [
       "Output triangles": "1406",
       "Helpers": "quadriflow",
       "Execution": "Local CPU",
+      "Alias": "quads",
       "Download": "OBJ · 33,472 bytes",
       "SHA-256": "b9b0a0fb787dfd934d9617d5b25181bfe36a27b3594bcd1a3c95c0bda9a7f77f"
     },
@@ -3011,6 +3383,7 @@ const catalog = [
       "Triangles": "5120",
       "Warnings": "0",
       "Helpers": "gltfpack → node → blender",
+      "Alias": "optimize",
       "Download": "GLB · 52,068 bytes",
       "SHA-256": "cc75b084031a0d874efa75bd77d0da0b0d7236b51c0ded0a6a7c231726521ffe"
     },
@@ -3145,6 +3518,7 @@ const catalog = [
       "Run time": "26.4 s · including preview",
       "Maps": "6",
       "Helpers": "python3 → wslpath → oiiotool",
+      "Alias": "material",
       "Download": "PNG · 205,683 bytes",
       "SHA-256": "b1eef281a72a571c8e8ec7dd0635e212c6a8a5a2c4051a982a8174d06bccffc1"
     },
@@ -3213,6 +3587,7 @@ const catalog = [
       "Levels": "10",
       "Bytes": "2359752",
       "Helpers": "ktx",
+      "Alias": "mips",
       "Download": "KTX2 · 2,359,752 bytes",
       "SHA-256": "4a2897ea1c7bd8aba5bfe489fa805e6237f03dd223656d7f6df169429695bc94"
     },
@@ -3430,6 +3805,7 @@ const catalog = [
       "Hulls": "7",
       "Helpers": "python",
       "Execution": "Local CPU",
+      "Alias": "collision",
       "Download": "GLB · 6,560 bytes",
       "SHA-256": "9c9b093297be93befa8aea59c6e6203198a463c44694630a0b911a6fe2713063"
     },
@@ -3481,6 +3857,7 @@ const catalog = [
       "Faces": "2592",
       "Helpers": "bff-command-line",
       "Execution": "Local CPU",
+      "Alias": "uv",
       "Download": "OBJ · 140,526 bytes",
       "SHA-256": "b94d7f957e97941c121cf725ed49bc395a50b5f72e1c26c75f5ea3dd842740f2"
     },
@@ -3611,12 +3988,13 @@ const catalog = [
     "info": {
       "Input": "text file",
       "Output": "motion.npy",
-      "Run time": "22.81 s · including preview",
+      "Run time": "40.18 s · including preview",
       "Joints": "22",
       "Frames": "64",
       "Seed": "3407",
       "Helpers": "python",
       "Execution": "Local CPU",
+      "Alias": "motion",
       "Download": "NPY · 17,024 bytes",
       "SHA-256": "f59d3e623ab7f296b50455355ad03dfa688130447536569d06a4132a32e67e20"
     },
@@ -3890,6 +4268,7 @@ const catalog = [
       "Width": "900",
       "Height": "900",
       "Helpers": "python → inkscape",
+      "Alias": "ink",
       "Download": "SVG · 108,442 bytes",
       "SHA-256": "2721980083abf302c225fb58ccbd3d16c2d5ea9e791d07c0578131090cac2c1c"
     },
@@ -4120,6 +4499,7 @@ const catalog = [
       "Bytes": "1236",
       "Helpers": "naga → spirv-val → spirv-cross → xvfb-run",
       "Source": "eclipse.wgsl",
+      "Alias": "wgsl",
       "Download": "SPV · 1,236 bytes",
       "SHA-256": "da9465f8f02a4669e23cfdd9d19d5711d9205f77591505fd6fc7e671ab841dca"
     },
@@ -4271,6 +4651,7 @@ const catalog = [
       "Bytes": "3412",
       "Helpers": "dxc → spirv-val → spirv-cross → xvfb-run",
       "Source": "fan.hlsl",
+      "Alias": "hlsl",
       "Download": "DXIL · 3,412 bytes",
       "SHA-256": "4c05f99900e7f7379db9348c325dc071185fb7acc0ce44846bbc7013b82f6cb5"
     },
@@ -4313,6 +4694,7 @@ const catalog = [
       "Bytes": "991",
       "Helpers": "glslc → spirv-val → spirv-cross → xvfb-run",
       "Source": "jewel.frag",
+      "Alias": "cross",
       "Download": "FRAG · 991 bytes",
       "SHA-256": "0bd4d850a58c9eafc52ce139c57b5385d085ac3ac623c91b8189a5261370a45f"
     },
@@ -4464,6 +4846,7 @@ const catalog = [
       "Helpers": "ld-linux-x86-64.so.2 → xvfb-run",
       "Source": "wave.frag",
       "Size reduction": "19.9%",
+      "Alias": "minify",
       "Download": "FRAG · 270 bytes",
       "SHA-256": "ea0f10532ff09f4006ff800e3fa309aa7c90eb9c18f54de7390b839675c8866c"
     },
@@ -4471,6 +4854,504 @@ const catalog = [
       [
         "Cinder",
         "https://github.com/cinder/Cinder"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "pulse-map",
+    "title": "Echo spectrum",
+    "tool": "Csound + FFmpeg + OpenImageIO",
+    "url": "https://csound.com",
+    "category": "Workflows",
+    "prompt": "Turn a scanner sound into a spectrum texture.",
+    "caption": "Csound synthesizes a scanner sweep. FFmpeg plots both channels as a spectrum and OpenImageIO flips the texture for mapping.",
+    "image": "media/pulse-map.webp",
+    "file": "media/pulse-map.png",
+    "command": "python3 ailab.py make scanline output",
+    "info": {
+      "Input": "CSD source",
+      "Output": "spectrum.png",
+      "Run time": "2.46 s · including preview",
+      "Pipeline": "Csound → FFmpeg → OpenImageIO",
+      "Helpers": "csound → ffmpeg → oiiotool",
+      "Alias": "scanline",
+      "Edit starter": "python3 ailab.py make copy scanline scanner.csd",
+      "Download": "PNG · 817,297 bytes",
+      "SHA-256": "cebb878b0e8f543392602148fd6547a1b18834192ddf97ec3021002006fcb277"
+    },
+    "related": [
+      [
+        "Csound",
+        "https://csound.com"
+      ],
+      [
+        "FFmpeg",
+        "https://ffmpeg.org"
+      ],
+      [
+        "OpenImageIO",
+        "https://openimageio.readthedocs.io"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "coral-cell",
+    "title": "Coral cell",
+    "tool": "Curv + Blender + gltfpack",
+    "url": "https://github.com/curv3d/curv",
+    "category": "Workflows",
+    "prompt": "Grow a porous coral cube for an alien reef.",
+    "caption": "Curv carves an implicit reef into a cube. Blender shades the porous surface and gltfpack prepares a reusable prop.",
+    "image": "media/coral-cell.webp",
+    "file": "media/coral-cell.glb",
+    "command": "python3 ailab.py make coral output",
+    "info": {
+      "Input": "CURV source",
+      "Output": "packed.glb",
+      "Run time": "66.69 s · including preview",
+      "Pipeline": "Curv → Blender → gltfpack",
+      "Before bytes": "5670388",
+      "After bytes": "4255964",
+      "Clips": "0",
+      "Triangles": "236664",
+      "Warnings": "0",
+      "Helpers": "curv → blender → gltfpack → node",
+      "Alias": "coral",
+      "Edit starter": "python3 ailab.py make copy coral coral.curv",
+      "Download": "GLB · 4,255,964 bytes",
+      "SHA-256": "2c2fadd71cb3fe6f65b1254cac61f01e556c0a469375b3fd2f14b538977ab21e"
+    },
+    "related": [
+      [
+        "Curv",
+        "https://github.com/curv3d/curv"
+      ],
+      [
+        "Blender",
+        "https://www.blender.org"
+      ],
+      [
+        "gltfpack",
+        "https://meshoptimizer.org/gltf"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "coin-spin",
+    "title": "Foundry token",
+    "tool": "OpenSCAD + Blender + OpenImageIO",
+    "url": "https://openscad.org",
+    "category": "Workflows",
+    "prompt": "Spin an embossed arcade coin on a transparent sprite sheet.",
+    "caption": "A parametric OpenSCAD token gets a Blender turntable and an OpenImageIO sprite atlas with transparency.",
+    "image": "media/coin-spin.webp",
+    "file": "media/coin-spin.png",
+    "command": "python3 ailab.py make coin output",
+    "info": {
+      "Input": "SCAD source",
+      "Output": "atlas.png",
+      "Run time": "5.52 s · including preview",
+      "Pipeline": "OpenSCAD → Blender → OpenImageIO",
+      "Directions": "8",
+      "Frame size": "384",
+      "Helpers": "openscad → blender → oiiotool",
+      "Alias": "coin",
+      "Edit starter": "python3 ailab.py make copy coin coin.scad",
+      "Download": "PNG · 839,453 bytes",
+      "SHA-256": "7f216de923a090c232dfd331cae5122afc3821945a2ab1ff7eb3c4ba29e28cac"
+    },
+    "related": [
+      [
+        "OpenSCAD",
+        "https://openscad.org"
+      ],
+      [
+        "Blender",
+        "https://www.blender.org"
+      ],
+      [
+        "OpenImageIO",
+        "https://openimageio.readthedocs.io"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "vinyl-cut",
+    "title": "Groove master",
+    "tool": "Shaderc + SPIRV-Cross + Cinder + OpenImageIO + Basis Universal",
+    "url": "https://github.com/google/shaderc",
+    "category": "Workflows",
+    "prompt": "Bake an iridescent vinyl record into a compact album icon.",
+    "caption": "Cinder renders interference colors in the grooves of a procedural record. Basis Universal compresses it for use in a game UI.",
+    "image": "media/vinyl-cut.webp",
+    "file": "media/vinyl-cut.ktx2",
+    "command": "python3 ailab.py make vinyl output",
+    "info": {
+      "Input": "FRAG source",
+      "Output": "record.ktx2",
+      "Run time": "2.5 s · including preview",
+      "Pipeline": "Shaderc → SPIRV-Cross → Cinder → OpenImageIO → Basis Universal",
+      "Helpers": "glslc → spirv-val → spirv-cross → xvfb-run → oiiotool → basisu → ktx",
+      "Alias": "vinyl",
+      "Edit starter": "python3 ailab.py make copy vinyl disc.frag",
+      "Download": "KTX2 · 45,873 bytes",
+      "SHA-256": "9d1d1a766b49fe6eeaa5e98b1dc83dd8d12933f46419768c740d7356df492de2"
+    },
+    "related": [
+      [
+        "Shaderc",
+        "https://github.com/google/shaderc"
+      ],
+      [
+        "SPIRV-Cross",
+        "https://github.com/KhronosGroup/SPIRV-Cross"
+      ],
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ],
+      [
+        "OpenImageIO",
+        "https://openimageio.readthedocs.io"
+      ],
+      [
+        "Basis Universal",
+        "https://github.com/BinomialLLC/basis_universal"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "pen-flight",
+    "title": "Ink flight",
+    "tool": "vsketch + Inkscape + FFmpeg",
+    "url": "https://github.com/abey79/vsketch",
+    "category": "Workflows",
+    "prompt": "Animate an ink drawing of a feather unfolding.",
+    "caption": "vsketch draws each barb, Inkscape rasterizes the strokes and a moving FFmpeg mask reveals the feather.",
+    "image": "media/pen-flight.webp",
+    "file": "media/pen-flight.mp4",
+    "command": "python3 ailab.py make quill output",
+    "info": {
+      "Input": "PY source",
+      "Output": "ink.mp4",
+      "Run time": "8.35 s · including preview",
+      "Pipeline": "vsketch → Inkscape → FFmpeg",
+      "Frames": "63",
+      "Drift": "16.46",
+      "Helpers": "python → inkscape → ffmpeg",
+      "Alias": "quill",
+      "Edit starter": "python3 ailab.py make copy quill feather.py",
+      "Download": "MP4 · 88,898 bytes",
+      "SHA-256": "e5ffcc70cffc3f06f42dc6c79c05f14ff34ba69573205857b5cd811960a7396e"
+    },
+    "related": [
+      [
+        "vsketch",
+        "https://github.com/abey79/vsketch"
+      ],
+      [
+        "Inkscape",
+        "https://inkscape.org"
+      ],
+      [
+        "FFmpeg",
+        "https://ffmpeg.org"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "clay-idol",
+    "title": "Owl idol",
+    "tool": "OpenSCAD + Assimp + CoACD",
+    "url": "https://openscad.org",
+    "category": "Workflows",
+    "prompt": "Mill a round owl statuette with a matching collision shape.",
+    "caption": "OpenSCAD models a miniature owl. Assimp prepares the visible mesh and CoACD builds a separate collision model.",
+    "image": "media/clay-idol.webp",
+    "file": "media/clay-idol.zip",
+    "command": "python3 ailab.py make owl output",
+    "info": {
+      "Input": "SCAD source",
+      "Output": "idol.zip",
+      "Run time": "9.51 s · including preview",
+      "Pipeline": "OpenSCAD → Assimp → CoACD",
+      "Contents": "converted.glb, colliders.glb",
+      "Helpers": "openscad → assimp → python",
+      "Alias": "owl",
+      "Edit starter": "python3 ailab.py make copy owl owl.scad",
+      "Download": "ZIP · 66,972 bytes",
+      "SHA-256": "16baff6f9c93474626ca21a0aecfff889622a13865637d1aea7207b4b7afbd5a"
+    },
+    "related": [
+      [
+        "OpenSCAD",
+        "https://openscad.org"
+      ],
+      [
+        "Assimp",
+        "https://www.assimp.org"
+      ],
+      [
+        "CoACD",
+        "https://github.com/SarahWeiii/CoACD"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "courier-runtime",
+    "title": "Courier runtime",
+    "tool": "Blender + ozz-animation",
+    "url": "https://www.blender.org",
+    "category": "Workflows",
+    "prompt": "Build a courier with runtime skeleton and movement archives.",
+    "caption": "Blender builds and animates a courier. ozz converts the bones and motion to runtime archives packaged with the GLB and reference video.",
+    "image": "media/courier-runtime.webp",
+    "file": "media/courier-runtime.zip",
+    "command": "python3 ailab.py make courier-kit output",
+    "info": {
+      "Input": "JSON source",
+      "Output": "courier.zip",
+      "Run time": "70.47 s · including preview",
+      "Pipeline": "Blender → ozz-animation",
+      "Contents": "asset.glb, motion.mp4, courier_roll.ozz, skeleton.ozz",
+      "Helpers": "python3 → gltf2ozz → ozz-probe",
+      "Alias": "courier-kit",
+      "Edit starter": "python3 ailab.py make copy courier-kit courier.json",
+      "Download": "ZIP · 332,833 bytes",
+      "SHA-256": "5f29849a646195a577b66678f72ca16eb335461caf8f3386fc63e133a0a1f4b8"
+    },
+    "related": [
+      [
+        "Blender",
+        "https://www.blender.org"
+      ],
+      [
+        "ozz-animation",
+        "https://github.com/guillaumeblanc/ozz-animation"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "pond-film",
+    "title": "Lotus pond",
+    "tool": "FLUX + LTX + FFmpeg",
+    "url": "https://blackforestlabs.ai",
+    "category": "Workflows",
+    "prompt": "Animate a paper koi in a seamless pond loop.",
+    "caption": "FLUX makes a paper pond. LTX animates the still. FFmpeg joins the forward and reverse passes into a loop.",
+    "image": "media/pond-film.webp",
+    "file": "media/pond-film.mp4",
+    "command": "python3 ailab.py make koi output",
+    "info": {
+      "Input": "JSON source",
+      "Output": "loop.mp4",
+      "Run time": "140.3 s · including preview",
+      "Pipeline": "FLUX → LTX → FFmpeg",
+      "Frames": "145",
+      "Drift": "31.84",
+      "Helpers": "python3 → ffmpeg",
+      "Alias": "koi",
+      "Edit starter": "python3 ailab.py make copy koi pond.json",
+      "Download": "MP4 · 4,645,998 bytes",
+      "SHA-256": "4d8fc8b1ce9763daf416ebe532cf3f22d12583817d8fa41fb5e7d6eb0108e1c8"
+    },
+    "related": [
+      [
+        "FLUX",
+        "https://blackforestlabs.ai"
+      ],
+      [
+        "LTX",
+        "https://github.com/Lightricks/LTX-2"
+      ],
+      [
+        "FFmpeg",
+        "https://ffmpeg.org"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "orbit-loop",
+    "title": "Light engine",
+    "tool": "Shaderc + SPIRV-Cross + Cinder + FFmpeg",
+    "url": "https://github.com/google/shaderc",
+    "category": "Workflows",
+    "prompt": "Build a looping nebula shader for a game menu.",
+    "caption": "Shaderc compiles the swirling field. SPIRV-Cross supplies GLSL for Cinder to animate and FFmpeg encodes the frames.",
+    "image": "media/orbit-loop.webp",
+    "file": "media/orbit-loop.mp4",
+    "command": "python3 ailab.py make nebula output",
+    "info": {
+      "Input": "FRAG source",
+      "Output": "loop.mp4",
+      "Run time": "15.5 s · including preview",
+      "Pipeline": "Shaderc → SPIRV-Cross → Cinder → FFmpeg",
+      "Frames": "72",
+      "Drift": "15.19",
+      "Fps": "24",
+      "Helpers": "glslc → spirv-val → spirv-cross → xvfb-run → ffmpeg",
+      "Alias": "nebula",
+      "Edit starter": "python3 ailab.py make copy nebula nebula.frag",
+      "Download": "MP4 · 978,299 bytes",
+      "SHA-256": "303823f2a46751127a489e93446426e1279e2515bf66a622f00251cef7542454"
+    },
+    "related": [
+      [
+        "Shaderc",
+        "https://github.com/google/shaderc"
+      ],
+      [
+        "SPIRV-Cross",
+        "https://github.com/KhronosGroup/SPIRV-Cross"
+      ],
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ],
+      [
+        "FFmpeg",
+        "https://ffmpeg.org"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "lava-tile",
+    "title": "Basalt",
+    "tool": "Open Shading Language + OpenImageIO + KTX-Software",
+    "url": "https://github.com/AcademySoftwareFoundation/OpenShadingLanguage",
+    "category": "Workflows",
+    "prompt": "Bake a seamless lava texture with game mipmaps.",
+    "caption": "An OSL periodic noise field becomes a tileable game material with eleven mip levels.",
+    "image": "media/lava-tile.webp",
+    "file": "media/lava-tile.ktx2",
+    "command": "python3 ailab.py make lava output",
+    "info": {
+      "Input": "OSL source",
+      "Output": "tile.ktx2",
+      "Run time": "5.3 s · including preview",
+      "Pipeline": "Open Shading Language → OpenImageIO → KTX-Software",
+      "Levels": "11",
+      "Helpers": "ld-linux-x86-64.so.2 → oiiotool → ktx",
+      "Alias": "lava",
+      "Edit starter": "python3 ailab.py make copy lava lava.osl",
+      "Download": "KTX2 · 4,194,780 bytes",
+      "SHA-256": "2df73bbc49710a251a69e9d9b359b1835f8b8c6a0c224aacbc0ee675d5f6c205"
+    },
+    "related": [
+      [
+        "Open Shading Language",
+        "https://github.com/AcademySoftwareFoundation/OpenShadingLanguage"
+      ],
+      [
+        "OpenImageIO",
+        "https://openimageio.readthedocs.io"
+      ],
+      [
+        "KTX-Software",
+        "https://github.com/KhronosGroup/KTX-Software"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "ghost-rig",
+    "title": "Ghost runner",
+    "tool": "MoMask + Blender + FFmpeg",
+    "url": "https://github.com/EricGuo5513/momask-codes",
+    "category": "Workflows",
+    "prompt": "Animate a running skeleton from a motion prompt.",
+    "caption": "MoMask predicts 22 joint tracks. Blender draws each pose in 3D and FFmpeg encodes the run.",
+    "image": "media/ghost-rig.webp",
+    "file": "media/ghost-rig.mp4",
+    "command": "python3 ailab.py make runner output",
+    "info": {
+      "Input": "TXT source",
+      "Output": "ghost.mp4",
+      "Run time": "45.15 s · including preview",
+      "Pipeline": "MoMask → Blender → FFmpeg",
+      "Frames": "64",
+      "Drift": "7.55",
+      "Fps": "20",
+      "Helpers": "python → blender → ffmpeg",
+      "Alias": "runner",
+      "Edit starter": "python3 ailab.py make copy runner run.txt",
+      "Download": "MP4 · 763,530 bytes",
+      "SHA-256": "45c0b07bbd49649deb36af2e0f76d7aaee4c5cba5d7c6a4167ffa5e8bcd8bc4d"
+    },
+    "related": [
+      [
+        "MoMask",
+        "https://github.com/EricGuo5513/momask-codes"
+      ],
+      [
+        "Blender",
+        "https://www.blender.org"
+      ],
+      [
+        "FFmpeg",
+        "https://ffmpeg.org"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "drone-atlas",
+    "title": "Survey drone",
+    "tool": "OpenSCAD + Blender + OpenImageIO",
+    "url": "https://openscad.org",
+    "category": "Workflows",
+    "prompt": "Render an eight direction drone sprite atlas.",
+    "caption": "OpenSCAD builds a scout drone. Blender rotates it through eight camera views and OpenImageIO assembles the transparent atlas.",
+    "image": "media/drone-atlas.webp",
+    "file": "media/drone-atlas.png",
+    "command": "python3 ailab.py make drone output",
+    "info": {
+      "Input": "SCAD source",
+      "Output": "atlas.png",
+      "Run time": "47.66 s · including preview",
+      "Pipeline": "OpenSCAD → Blender → OpenImageIO",
+      "Directions": "8",
+      "Frame size": "384",
+      "Helpers": "openscad → blender → oiiotool",
+      "Alias": "drone",
+      "Edit starter": "python3 ailab.py make copy drone drone.scad",
+      "Download": "PNG · 797,136 bytes",
+      "SHA-256": "2a1695d65bc24969bf781b0a47988b131cf48dcd164ad0e21d786c5a1351381a"
+    },
+    "related": [
+      [
+        "OpenSCAD",
+        "https://openscad.org"
+      ],
+      [
+        "Blender",
+        "https://www.blender.org"
+      ],
+      [
+        "OpenImageIO",
+        "https://openimageio.readthedocs.io"
       ]
     ],
     "crop": false,
