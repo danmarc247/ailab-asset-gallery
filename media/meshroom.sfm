@@ -1,0 +1,187 @@
+{
+  "version": [
+    "1",
+    "2",
+    "14"
+  ],
+  "views": [
+    {
+      "viewId": "392804291",
+      "poseId": "392804291",
+      "frameId": "8",
+      "imageGroupId": "3649210540",
+      "intrinsicId": "2175189734",
+      "path": "capture8.jpg",
+      "width": "800",
+      "height": "600",
+      "metadata": {
+        "Exif:FocalLengthIn35mmFilm": "35",
+        "jpeg:subsampling": "4:2:0",
+        "oiio:ColorSpace": "srgb_rec709_scene"
+      }
+    },
+    {
+      "viewId": "1204151337",
+      "poseId": "1204151337",
+      "frameId": "6",
+      "imageGroupId": "3649210540",
+      "intrinsicId": "2175189734",
+      "path": "capture6.jpg",
+      "width": "800",
+      "height": "600",
+      "metadata": {
+        "Exif:FocalLengthIn35mmFilm": "35",
+        "jpeg:subsampling": "4:2:0",
+        "oiio:ColorSpace": "srgb_rec709_scene"
+      }
+    },
+    {
+      "viewId": "1273934160",
+      "poseId": "1273934160",
+      "frameId": "1",
+      "imageGroupId": "3649210540",
+      "intrinsicId": "2175189734",
+      "path": "capture1.jpg",
+      "width": "800",
+      "height": "600",
+      "metadata": {
+        "Exif:FocalLengthIn35mmFilm": "35",
+        "jpeg:subsampling": "4:2:0",
+        "oiio:ColorSpace": "srgb_rec709_scene"
+      }
+    },
+    {
+      "viewId": "1290621163",
+      "poseId": "1290621163",
+      "frameId": "4",
+      "imageGroupId": "3649210540",
+      "intrinsicId": "2175189734",
+      "path": "capture4.jpg",
+      "width": "800",
+      "height": "600",
+      "metadata": {
+        "Exif:FocalLengthIn35mmFilm": "35",
+        "jpeg:subsampling": "4:2:0",
+        "oiio:ColorSpace": "srgb_rec709_scene"
+      }
+    },
+    {
+      "viewId": "1549519485",
+      "poseId": "1549519485",
+      "frameId": "2",
+      "imageGroupId": "3649210540",
+      "intrinsicId": "2175189734",
+      "path": "capture2.jpg",
+      "width": "800",
+      "height": "600",
+      "metadata": {
+        "Exif:FocalLengthIn35mmFilm": "35",
+        "jpeg:subsampling": "4:2:0",
+        "oiio:ColorSpace": "srgb_rec709_scene"
+      }
+    },
+    {
+      "viewId": "1568928084",
+      "poseId": "1568928084",
+      "frameId": "0",
+      "imageGroupId": "3649210540",
+      "intrinsicId": "2175189734",
+      "path": "capture0.jpg",
+      "width": "800",
+      "height": "600",
+      "metadata": {
+        "Exif:FocalLengthIn35mmFilm": "35",
+        "jpeg:subsampling": "4:2:0",
+        "oiio:ColorSpace": "srgb_rec709_scene"
+      }
+    },
+    {
+      "viewId": "1797290024",
+      "poseId": "1797290024",
+      "frameId": "7",
+      "imageGroupId": "3649210540",
+      "intrinsicId": "2175189734",
+      "path": "capture7.jpg",
+      "width": "800",
+      "height": "600",
+      "metadata": {
+        "Exif:FocalLengthIn35mmFilm": "35",
+        "jpeg:subsampling": "4:2:0",
+        "oiio:ColorSpace": "srgb_rec709_scene"
+      }
+    },
+    {
+      "viewId": "2039130409",
+      "poseId": "2039130409",
+      "frameId": "3",
+      "imageGroupId": "3649210540",
+      "intrinsicId": "2175189734",
+      "path": "capture3.jpg",
+      "width": "800",
+      "height": "600",
+      "metadata": {
+        "Exif:FocalLengthIn35mmFilm": "35",
+        "jpeg:subsampling": "4:2:0",
+        "oiio:ColorSpace": "srgb_rec709_scene"
+      }
+    },
+    {
+      "viewId": "2042320447",
+      "poseId": "2042320447",
+      "frameId": "5",
+      "imageGroupId": "3649210540",
+      "intrinsicId": "2175189734",
+      "path": "capture5.jpg",
+      "width": "800",
+      "height": "600",
+      "metadata": {
+        "Exif:FocalLengthIn35mmFilm": "35",
+        "jpeg:subsampling": "4:2:0",
+        "oiio:ColorSpace": "srgb_rec709_scene"
+      }
+    }
+  ],
+  "imageGroups": [
+    {
+      "imageGroupId": "3649210540",
+      "imageGroupType": "ImageSet"
+    }
+  ],
+  "intrinsics": [
+    {
+      "intrinsicId": "2175189734",
+      "width": "800",
+      "height": "600",
+      "sensorWidth": "34.6132922444543",
+      "sensorHeight": "25.959969183340725",
+      "serialNumber": "camera-2175189734",
+      "type": "pinhole",
+      "initializationMode": "estimated",
+      "initialFocalLength": "33.651811904330572",
+      "focalLength": "33.651811904330572",
+      "pixelRatio": "1",
+      "pixelRatioLocked": "true",
+      "offsetLocked": "false",
+      "scaleLocked": "false",
+      "principalPoint": [
+        "0",
+        "0"
+      ],
+      "distortionLocked": "false",
+      "distortionInitializationMode": "none",
+      "distortionParams": [
+        "0",
+        "0",
+        "0"
+      ],
+      "undistortionOffset": [
+        "0",
+        "0"
+      ],
+      "undistortionParams": "",
+      "distortionType": "radialk3",
+      "undistortionType": "none",
+      "locked": "false"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An illustrated field guide to local asset creation. Explore real samples, prompts, tool chains and downloadable outputs.">
+<meta name="theme-color" content="#070707">
+<title>Asset Gallery — AILAB</title>
+<link rel="stylesheet" href="style.css">
+<script src="catalog.js" defer></script><script src="gallery.js" defer></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="./" aria-label="AILAB home"><svg width="37" height="32" viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21 0 42 36H0ZM21 7 6 33H36ZM21 12 32 31H10ZM21 19 16 28H26Z"/></svg>AILAB</a><span class="divider"></span><span class="mono">Asset library</span>
+<div class="links"><button id="about">How it works</button><a id="browse" href="#index">Index</a><a href="#workflows" id="flows">Workflows</a><button id="saved"><svg width="16" height="18" viewBox="0 0 16 18"><path stroke="currentColor" fill="none" stroke-width="1.5" d="M2 1H14V16L8 12 2 16Z"/></svg>Saved <span id="sCount">0</span></button></div></nav></header>
+<main>
+<section class="hero"><div class="wrap split">
+<div class="intro"><div class="mono"><i></i> Generated locally &nbsp; / &nbsp; <span id="total"></span> examples</div>
+<h1>Asset <em>gallery</em></h1>
+<p>One workstation, guided by an agent. Explore game assets made locally on an RTX 5090 and CPU, from the first prompt to the finished file.</p>
+<label class="search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6.5"/><path d="m13 13 6 6"/></svg><input id="q" type="search" aria-label="Search tools and prompts" placeholder="Search tools, formats, or prompts…" autocomplete="off"><kbd>/</kbd></label></div>
+<div class="feature"><button id="cover" aria-label="Open featured example"></button><div class="caption"><div><span class="mono" id="issue"></span><strong id="featureTitle"></strong></div><div><button aria-label="Previous example" id="prev">←</button><button aria-label="Next example" id="next">→</button></div></div></div>
+</div></section>
+<section class="wrap" id="index">
+<div class="tools"><div class="filters" id="cats" aria-label="Categories"></div><select id="sort" aria-label="Order examples"><option value="">Featured</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></div>
+<div class="stats mono"><span id="counter" role="status"></span><button id="clear" hidden>Clear filters ×</button></div>
+<div id="items"></div>
+<noscript>Enable JavaScript to search and play the local samples.</noscript>
+</section>
+</main>
+<footer class="wrap"><span>AILAB &nbsp; / &nbsp; Asset library</span><a href="#">Back to top ↑</a></footer>
+<dialog id="detail" aria-labelledby="dTitle"><div class="modalhead"><span class="mono" id="section"></span><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog>
+</body></html>
