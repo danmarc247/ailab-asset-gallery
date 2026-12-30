@@ -26,7 +26,7 @@ const catalog = [
       "Pipeline": "FLUX → TRELLIS.2 → glTF Transform → gltfpack → Shaderc → Cinder → KTX-Software → Three.js → Csound → FFmpeg",
       "Edit starter": "python3 ailab.py make copy diver diver.json",
       "Local kit": "Offline Three.js scene, GLB model, KTX2 texture, WAV, Csound score, contact sheet and MP4",
-      "Public sample": "MP4 · 1152 × 648 · 24 fps · stereo",
+      "Public sample": "MP4 · 1152 × 648 · 24 fps · stereo, GLB, KTX2 and WAV",
       "Download": "MP4 · 4,269,359 bytes",
       "SHA-256": "6765eb679dacc397efed82fad161a58f685cf387364a923611ea8ca8a4acc5ba"
     },
@@ -73,7 +73,24 @@ const catalog = [
       ]
     ],
     "crop": false,
-    "pair": false
+    "pair": false,
+    "parts": [
+      {
+        "label": "Model",
+        "file": "media/abyss-pack.glb",
+        "sha256": "465e051b8dc0178c99e1a9ee77a310777a3b82e1b2e793a397b7e6d9cdc4f107"
+      },
+      {
+        "label": "Texture",
+        "file": "media/abyss-pack.ktx2",
+        "sha256": "726c987ed79adfab0c4be163af54f24813fc33488ca535b46dbe344c1a068783"
+      },
+      {
+        "label": "Sound",
+        "file": "media/abyss-pack.wav",
+        "sha256": "9e6a420de2d20c71ee5e4bb24ca425a49498201be8de61e15579df86314ca690"
+      }
+    ]
   },
   {
     "id": "dock-pack",
@@ -100,7 +117,7 @@ const catalog = [
       "Alias": "launch",
       "Edit starter": "python3 ailab.py make copy launch ship.scad",
       "Local kit": "Offline Three.js scene, GLB model, KTX2 texture, WAV, Csound score, contact sheet and MP4",
-      "Public sample": "MP4 · 1152 × 648 · 24 fps · stereo",
+      "Public sample": "MP4 · 1152 × 648 · 24 fps · stereo, GLB, KTX2 and WAV",
       "Download": "MP4 · 2,327,871 bytes",
       "SHA-256": "d337690d59821c6d6ca50755e79874064ff4f8f9c72fefcc67379a32420d582f"
     },
@@ -147,7 +164,24 @@ const catalog = [
       ]
     ],
     "crop": false,
-    "pair": false
+    "pair": false,
+    "parts": [
+      {
+        "label": "Model",
+        "file": "media/dock-pack.glb",
+        "sha256": "14425f7e3e396b8ccab29f5cd61e93395d1803f30186301b53af0ff75fa0485b"
+      },
+      {
+        "label": "Texture",
+        "file": "media/dock-pack.ktx2",
+        "sha256": "e468b1817dff9f68ce9cba5a5faa82a785d35b1d7bb6f6ff561399b6b9328362"
+      },
+      {
+        "label": "Sound",
+        "file": "media/dock-pack.wav",
+        "sha256": "5bf8e88bc10f0dfd1322fcb439aa2b93310c66600a705687a6d60922a8b6eccd"
+      }
+    ]
   },
   {
     "id": "alpine-pack",
@@ -176,7 +210,7 @@ const catalog = [
       "Alias": "rail",
       "Edit starter": "python3 ailab.py make copy rail rail.json",
       "Local kit": "Offline Three.js scene, GLB model, KTX2 texture, WAV, Csound score, contact sheet and MP4",
-      "Public sample": "MP4 · 1152 × 648 · 24 fps · stereo",
+      "Public sample": "MP4 · 1152 × 648 · 24 fps · stereo, GLB, KTX2 and WAV",
       "Download": "MP4 · 3,847,404 bytes",
       "SHA-256": "a41291eee1a19e318f7ac171e70d734ddaf617c19dd1abeb767a35d0d634c4d0"
     },
@@ -223,7 +257,24 @@ const catalog = [
       ]
     ],
     "crop": false,
-    "pair": false
+    "pair": false,
+    "parts": [
+      {
+        "label": "Model",
+        "file": "media/alpine-pack.glb",
+        "sha256": "42cfc3c60ad9cf7567ac2ec4b2afb483402c49e1e01f0b7f2547457fd2f85d1b"
+      },
+      {
+        "label": "Texture",
+        "file": "media/alpine-pack.ktx2",
+        "sha256": "964b33136928fd049aa1fb9001a1fe621bbf364ecebe1a10dea285d996bf623d"
+      },
+      {
+        "label": "Sound",
+        "file": "media/alpine-pack.wav",
+        "sha256": "c5b7a3356e4d8844973690f66701d9bfc1d6e34bce51ebe18f33d5e2785079b3"
+      }
+    ]
   },
   {
     "id": "rose-window",
@@ -5356,5 +5407,251 @@ const catalog = [
     ],
     "crop": false,
     "pair": true
+  },
+  {
+    "id": "forge-pixel-art",
+    "title": "Dusk cartridge",
+    "tool": "AssetForge · pixel-art",
+    "url": "https://github.com/SenjuWoo/AssetForge",
+    "category": "Design",
+    "prompt": "Reduce a sunset to a 64-pixel game icon with 16 colors.",
+    "caption": "The local AssetForge project saves the input and separate output files for review.",
+    "image": "media/forge-pixel-art.webp",
+    "file": "media/forge-pixel-art.png",
+    "command": "python3 ailab.py forge run pixel-art --asset dusk --input image=dusk.png --json",
+    "info": {
+      "Recipe": "pixel-art",
+      "Status": "Complete · Windows",
+      "Input": "dusk.png",
+      "Download": "PNG · 1,847 bytes",
+      "SHA-256": "dc26ba6306fce37cc5dc6c821654fdde19990f28174df3967ad71d78a30a8abc"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "forge-texture-tileable",
+    "title": "Cloud bank",
+    "tool": "AssetForge · texture-tileable",
+    "url": "https://github.com/SenjuWoo/AssetForge",
+    "category": "Materials",
+    "prompt": "Prepare a storm texture for repeating terrain and show the joins.",
+    "caption": "The local AssetForge project saves the input and separate output files for review.",
+    "image": "media/forge-texture-tileable.webp",
+    "file": "media/forge-texture-tileable.png",
+    "command": "python3 ailab.py forge run texture-tileable --asset storm --input image=storm.png --json",
+    "info": {
+      "Recipe": "texture-tileable",
+      "Status": "Complete · Windows",
+      "Input": "storm.png",
+      "Download": "PNG · 884,815 bytes",
+      "SHA-256": "233ddb77ad9b583e6245a7c9ab72fa5b4483b0ea77d1651a773758b02c9ddca1"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "forge-texture-pbr",
+    "title": "Stone relief",
+    "tool": "AssetForge · texture-pbr",
+    "url": "https://github.com/SenjuWoo/AssetForge",
+    "category": "Materials",
+    "prompt": "Translate a MaterialX stone bake into a normal map.",
+    "caption": "The local AssetForge project saves the input and separate output files for review.",
+    "image": "media/forge-texture-pbr.webp",
+    "file": "media/forge-texture-pbr.png",
+    "command": "python3 ailab.py forge run texture-pbr --asset mineral --input image=mineral.png --json",
+    "info": {
+      "Recipe": "texture-pbr",
+      "Status": "Complete · Windows",
+      "Input": "mineral.png",
+      "Download": "PNG · 414,182 bytes",
+      "SHA-256": "ff05598d7c203eee8a10da0a9baa383e16e716ff2764d7dde8c461a3f73fd599"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "forge-audio-process",
+    "title": "Scanner pickup",
+    "tool": "AssetForge · audio-process",
+    "url": "https://github.com/SenjuWoo/AssetForge",
+    "category": "Audio",
+    "prompt": "Normalize a scanner effect and convert it to mono Ogg for a game.",
+    "caption": "The local AssetForge project saves the input and separate output files for review.",
+    "image": "media/forge-audio-process.webp",
+    "file": "media/forge-audio-process.ogg",
+    "command": "python3 ailab.py forge run audio-process --asset scan --input source=scan.wav --json",
+    "info": {
+      "Recipe": "audio-process",
+      "Status": "Complete · Windows",
+      "Input": "scan.wav",
+      "Audio": "44100 Hz · -10.02 LUFS",
+      "Download": "OGG · 44,442 bytes",
+      "SHA-256": "424e714bfe5f168433aac2c0ea2959f22291cbabc001e004696ba852793f238e"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "forge-mesh-convert",
+    "title": "Ring exchange",
+    "tool": "AssetForge · mesh-convert",
+    "url": "https://github.com/SenjuWoo/AssetForge",
+    "category": "3D",
+    "prompt": "Turn an implicit STL into a validated GLB.",
+    "caption": "The local AssetForge project saves the input and separate output files for review.",
+    "image": "media/forge-mesh-convert.webp",
+    "file": "media/forge-mesh-convert.glb",
+    "command": "python3 ailab.py forge run mesh-convert --asset knot --input source=knot.stl --json",
+    "info": {
+      "Recipe": "mesh-convert",
+      "Status": "Complete · Windows",
+      "Input": "knot.stl",
+      "Geometry": "STL · 29,166 triangles → GLB · 29,166 triangles",
+      "Download": "GLB · 2,448,456 bytes",
+      "SHA-256": "ac1649b8819004fafa44a4183a8e14942fc327505ba43e43a5ab6b1cdd9b8dc3"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "forge-mesh-gameready",
+    "title": "Sculpt budget",
+    "tool": "AssetForge · mesh-gameready",
+    "url": "https://github.com/SenjuWoo/AssetForge",
+    "category": "3D",
+    "prompt": "Reduce the geometry of a dense pendant for gameplay.",
+    "caption": "The local AssetForge project saves the input and separate output files for review.",
+    "image": "media/forge-mesh-gameready.webp",
+    "file": "media/forge-mesh-gameready.glb",
+    "command": "python3 ailab.py forge run mesh-gameready --asset pearl --input mesh=pearl.glb --json",
+    "info": {
+      "Recipe": "mesh-gameready",
+      "Status": "Complete · Windows",
+      "Input": "pearl.glb",
+      "Geometry": "GLB · 204,204 triangles → GLB · 17,000 triangles",
+      "Download": "GLB · 307,296 bytes",
+      "SHA-256": "87c4731454b5f2724acae554f1a54e24f8f06886d170b16ee14f2827f483c044"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "forge-sprite-render",
+    "title": "Turbine bearings",
+    "tool": "AssetForge · sprite-render",
+    "url": "https://github.com/SenjuWoo/AssetForge",
+    "category": "Design",
+    "prompt": "Render an eight-direction sprite sheet from a brass turbine.",
+    "caption": "The local AssetForge project saves the input and separate output files for review.",
+    "image": "media/forge-sprite-render.webp",
+    "file": "media/forge-sprite-render.png",
+    "command": "python3 ailab.py forge run sprite-render --asset turbine --input mesh=turbine.glb --json",
+    "info": {
+      "Recipe": "sprite-render",
+      "Status": "Complete · Windows",
+      "Input": "turbine.glb",
+      "Download": "PNG · 66,991 bytes",
+      "SHA-256": "3733b689f4a71610fbfe23cda2b5228562596971ad95590381494d53bbbe35fa"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "forge-print-qa",
+    "title": "Token inspection",
+    "tool": "AssetForge · print-qa",
+    "url": "https://github.com/SenjuWoo/AssetForge",
+    "category": "3D",
+    "prompt": "Check a 40.5 mm token for print defects before manufacturing.",
+    "caption": "OpenSCAD millimetres are converted to metres for Blender. The report lists each check separately. Wall holes were not tested.",
+    "image": "media/forge-print-qa.webp",
+    "file": "media/forge-print-qa.webp",
+    "command": "python3 ailab.py forge run print-qa --asset token --input mesh=token.stl --json",
+    "info": {
+      "Recipe": "print-qa",
+      "Status": "Complete · Windows",
+      "Input": "token.stl",
+      "Dimensions": "40.5 × 40.5 × 5.9 mm",
+      "Download": "WEBP · 39,036 bytes",
+      "SHA-256": "eb9dee6a6da13cfa91fccdf9ace94ca76b0d80415cfdd33afcfd34f4684b7d73"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "forge-blender-script",
+    "title": "Torus bloom",
+    "tool": "AssetForge · blender-script",
+    "url": "https://github.com/SenjuWoo/AssetForge",
+    "category": "3D",
+    "prompt": "Interlock eleven tilted loops into a kinetic sculpture.",
+    "caption": "The local AssetForge project saves the input and separate output files for review.",
+    "image": "media/forge-blender-script.webp",
+    "file": "media/forge-blender-script.glb",
+    "command": "python3 ailab.py forge run blender-script --asset petal --input script=petal.py --json",
+    "info": {
+      "Recipe": "blender-script",
+      "Status": "Complete · Windows",
+      "Input": "petal.py",
+      "Download": "GLB · 829,868 bytes",
+      "SHA-256": "f61d89cb8bfa291ddbc7cc562be1513225e2e796633558c1f4e946ac2fe2f161"
+    },
+    "related": [],
+    "crop": false,
+    "pair": false
+  },
+  {
+    "id": "forge-sdf-sculpt",
+    "title": "Impeller",
+    "tool": "AssetForge · sdf-sculpt",
+    "url": "https://github.com/SenjuWoo/AssetForge",
+    "category": "3D",
+    "prompt": "Blend six swept spokes into a solid hub and rim.",
+    "caption": "The local AssetForge project saves the input and separate output files for review.",
+    "image": "media/forge-sdf-sculpt.webp",
+    "file": "media/forge-sdf-sculpt.glb",
+    "command": "python3 ailab.py forge run sdf-sculpt --asset rotor --input spec=rotor.json --json",
+    "info": {
+      "Recipe": "sdf-sculpt",
+      "Status": "Complete · Windows",
+      "Input": "rotor.json",
+      "Download": "GLB · 204,296 bytes",
+      "SHA-256": "bc8c3c7609fa3f15faa300e3c4ec4488e80113e45de9365acd9307d4207c9f2c"
+    },
+    "related": [],
+    "crop": false,
+    "pair": false
+  },
+  {
+    "id": "forge-comfy-workflow",
+    "title": "Offset",
+    "tool": "AssetForge · comfy-workflow",
+    "url": "https://github.com/SenjuWoo/AssetForge",
+    "category": "Design",
+    "prompt": "Compose a geometric print using a local ComfyUI graph and flat color layers.",
+    "caption": "A private ComfyUI process layers rectangles using EmptyImage and ImageCompositeMasked, then saves a PNG.",
+    "image": "media/forge-comfy-workflow.webp",
+    "file": "media/forge-comfy-workflow.png",
+    "command": "python3 ailab.py forge run comfy-workflow --asset blocks --input graph=blocks.json --json",
+    "info": {
+      "Recipe": "comfy-workflow",
+      "Status": "Complete · Windows",
+      "Input": "blocks.json",
+      "Download": "PNG · 3,384 bytes",
+      "SHA-256": "60ebc0d2a5e16a1738d31bd154e591a9d2e95682f9871dd958c2c1e6c81d972a"
+    },
+    "related": [],
+    "crop": false,
+    "pair": false
   }
 ];

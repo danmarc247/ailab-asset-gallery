@@ -31,3 +31,5 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(7px)}body:has(dialog[open
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:740px){#about{display:none}}
 @media(min-width:741px){#method{display:none}}
+
+.parts{margin:20px 0}.parts .actions{margin-top:9px}.parts a{font-variant-numeric:tabular-nums}
