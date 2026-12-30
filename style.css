@@ -30,3 +30,4 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(7px)}body:has(dialog[open
 @media(max-width:585px){#items{grid-template-columns:minmax(0,1fr);gap:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:740px){#about{display:none}}
+@media(min-width:741px){#method{display:none}}

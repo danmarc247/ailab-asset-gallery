@@ -1,27 +1,130 @@
 const catalog = [
   {
-    "id": "flux-image",
-    "title": "Sunlit ceramic",
-    "tool": "FLUX.3 Klein",
-    "url": "https://blackforestlabs.ai",
-    "category": "Images",
-    "prompt": "A photograph of a yellow ceramic mug on a blue wooden table in morning sunlight. Soft shadows, shallow depth of field, a plain pale wall behind it.",
-    "caption": "Render a product still from a text brief.",
-    "image": "media/flux-image.webp",
-    "file": "media/flux-image.png",
-    "command": "python3 ailab.py run flux-image --prompt \"A photograph of a yellow ceramic mug on a blue wooden table in morning sunlight. Soft shadows, shallow depth of field, a plain pale wall behind it.\"",
+    "id": "quicksilver",
+    "title": "Quicksilver",
+    "tool": "SPlisHSPlasH + splashsurf + Blender + gltfpack",
+    "url": "https://github.com/InteractiveComputerGraphics/SPlisHSPlasH",
+    "category": "Workflows",
+    "prompt": "Freeze a collision of liquid metal into a 3D game prop.",
+    "caption": "Two streams collide in SPlisHSPlasH. splashsurf reconstructs the last particle cache, Blender renders the metallic surface and gltfpack packs the result.",
+    "image": "media/quicksilver.webp",
+    "file": "media/quicksilver.glb",
+    "command": "python3 ailab.py geometry ask \"Freeze a collision of liquid metal into a 3D game prop\" output",
     "info": {
-      "Engine": "ComfyUI FLUX.3 Klein distilled on cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
-      "Run time": "17.797 s · original test, including setup",
-      "Seed": "710",
-      "Host GPU": "13,752 MiB peak in sampled device totals, including other jobs",
-      "Source file": "image.png · SHA-256 7e3d434445b62f2e717c1e4573c9be824b4737f18da085cd078798985bf3109f",
-      "Download": "PNG · 1,346,304 bytes",
-      "SHA-256": "eca0e83ba7e0c492c005c6df9fcb1ca45ed0b94ccf4e6598d01e1b58d02878a3"
+      "Input": "JSON source",
+      "Output": "packed.glb",
+      "Run time": "18.28 s · including preview",
+      "Pipeline": "SPlisHSPlasH → splashsurf → Blender → gltfpack",
+      "Before bytes": "877000",
+      "After bytes": "585160",
+      "Clips": "0",
+      "Triangles": "48624",
+      "Warnings": "0",
+      "Helpers": "SPHSimulator → splashsurf → blender → gltfpack → node",
+      "Download": "GLB · 585,160 bytes",
+      "SHA-256": "a121030a89acac3e1ccc300850bdc6b00bd3a5516269c087c40cf8e1feff176f"
     },
-    "related": [],
-    "crop": true,
-    "pair": false
+    "related": [
+      [
+        "SPlisHSPlasH",
+        "https://github.com/InteractiveComputerGraphics/SPlisHSPlasH"
+      ],
+      [
+        "splashsurf",
+        "https://github.com/InteractiveComputerGraphics/splashsurf"
+      ],
+      [
+        "Blender",
+        "https://www.blender.org"
+      ],
+      [
+        "gltfpack",
+        "https://meshoptimizer.org/gltf"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "night-train",
+    "title": "Night train",
+    "tool": "p5.js + Coldtype + Inkscape + OpenImageIO",
+    "url": "https://github.com/processing/p5.js",
+    "category": "Workflows",
+    "prompt": "Print a celestial railway poster in two inks.",
+    "caption": "p5.js draws the railway. Coldtype sets the title, Inkscape rasterizes the vector lettering and OpenImageIO composites the print.",
+    "image": "media/night-train.webp",
+    "file": "media/night-train.png",
+    "command": "python3 ailab.py geometry ask \"Print a celestial railway poster in two inks\" output",
+    "info": {
+      "Input": "CJS source",
+      "Output": "poster.png",
+      "Run time": "7.59 s · including preview",
+      "Pipeline": "p5.js → Coldtype → Inkscape → OpenImageIO",
+      "Helpers": "node → python → inkscape → oiiotool",
+      "Download": "PNG · 221,753 bytes",
+      "SHA-256": "e20ec00f90be9d2be330c7ac468797210d7f2653036c5600e28585166f31871b"
+    },
+    "related": [
+      [
+        "p5.js",
+        "https://github.com/processing/p5.js"
+      ],
+      [
+        "Coldtype",
+        "https://github.com/coldtype/coldtype"
+      ],
+      [
+        "Inkscape",
+        "https://inkscape.org"
+      ],
+      [
+        "OpenImageIO",
+        "https://openimageio.readthedocs.io"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "shaderc",
+    "title": "Shaderc",
+    "tool": "Shaderc",
+    "url": "https://github.com/google/shaderc",
+    "category": "Shaders",
+    "prompt": "Compile fluid marble highlights into a Vulkan fragment.",
+    "caption": "Shaderc → SPIRV-Tools → SPIRV-Cross → Cinder. The preview was rendered on AILAB.",
+    "image": "media/shaderc.webp",
+    "file": "media/shaderc.spv",
+    "command": "python3 ailab.py geometry sample shaderc output",
+    "info": {
+      "Input": "FRAG source",
+      "Output": "shader.spv",
+      "Run time": "0.6 s · including preview",
+      "Engine": "Shaderc",
+      "Renderer": "Cinder · OpenGL llvmpipe",
+      "Bytes": "2488",
+      "Helpers": "glslc → spirv-val → spirv-cross → xvfb-run",
+      "Source": "marble.frag",
+      "Download": "SPV · 2,488 bytes",
+      "SHA-256": "6c835dae5c950fd1cc89db3dcc4feecf3aad0954790a654f338ef84d479093fd"
+    },
+    "related": [
+      [
+        "SPIRV-Tools",
+        "https://github.com/KhronosGroup/SPIRV-Tools"
+      ],
+      [
+        "SPIRV-Cross",
+        "https://github.com/KhronosGroup/SPIRV-Cross"
+      ],
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ]
+    ],
+    "crop": false,
+    "pair": true
   },
   {
     "id": "warden",
@@ -65,24 +168,440 @@ const catalog = [
     "pair": false
   },
   {
-    "id": "processing-loop",
-    "title": "Orbital loop",
-    "tool": "Processing",
-    "url": "https://github.com/processing/processing4",
+    "id": "minimax-video",
+    "title": "Origami fox",
+    "tool": "MiniMax H3",
+    "url": "https://huggingface.co/MiniMaxAI",
     "category": "Motion",
-    "prompt": "Render a procedural P3D animation and encode its frames into a short loop.",
-    "caption": "Local test output. The recorded engine and run time are shown below.",
-    "image": "media/processing-loop.webp",
-    "file": "media/processing-loop.mp4",
-    "command": "python3 ailab.py run processing-loop",
+    "prompt": "Close shot of a small glowing origami fox made of folded amber paper crossing a mossy log at night in a deep green ancient forest. Tiny fireflies drift. The fox pauses, turns its head toward the camera. Soft cinematic lighting, tactile stop-motion look, shallow focus.",
+    "caption": "Animate a folded paper creature in a miniature forest.",
+    "image": "media/minimax-video.webp",
+    "file": "media/minimax-video.mp4",
+    "command": "python3 ailab.py run minimax-video --prompt \"Close shot of a small glowing origami fox made of folded amber paper crossing a mossy log at night in a deep green ancient forest. Tiny fireflies drift. The fox pauses, turns its head toward the camera. Soft cinematic lighting, tactile stop-motion look, shallow focus.\"",
     "info": {
-      "Engine": "Processing P3D on NVIDIA GeForce RTX 5090/PCIe/SSE2 + FFmpeg h264_nvenc",
-      "Run time": "48.625 s · original test, including setup",
+      "Engine": "ComfyUI MiniMax-H3 turbo on cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
+      "Run time": "85.062 s · original test, including setup",
       "Seed": "710",
-      "Host GPU": "3,863 MiB peak in sampled device totals, including other jobs",
-      "Source file": "loop.mp4 · SHA-256 ee9022f635caed7b88e96d450edab3482d11b5804d8979906083d31ea5bc624d",
-      "Download": "MP4 · 1,083,310 bytes",
-      "SHA-256": "dd5c0d7960736ea50a02737dc98a6e8026f0f14a98a2b9313e14f56d48b6d57a"
+      "Host GPU": "31,831 MiB peak in sampled device totals, including other jobs",
+      "Source file": "video.mp4 · SHA-256 d51423384bf97c8c21d69a0bb93694a20d178dee241339fd32d6a8f721340dcc",
+      "Download": "MP4 · 1,081,447 bytes",
+      "SHA-256": "5ba98050de25dfefaad263e1ac3c27acc0df077830e66bdeaa30efb5cc7ba590"
+    },
+    "related": [],
+    "crop": true,
+    "pair": false
+  },
+  {
+    "id": "pearl",
+    "title": "Amethyst orbit",
+    "tool": "Fidget + Blender + gltfpack",
+    "url": "https://github.com/mkeeter/fidget",
+    "category": "Workflows",
+    "prompt": "Sculpt a violet pearl in two interlocking waves.",
+    "caption": "Fidget extracts two braided distance fields and a central sphere. Blender adds the violet coating and studio lighting. gltfpack compresses the GLB.",
+    "image": "media/pearl.webp",
+    "file": "media/pearl.glb",
+    "command": "python3 ailab.py geometry ask \"Sculpt a violet pearl in two interlocking waves\" output",
+    "info": {
+      "Input": "RHAI source",
+      "Output": "packed.glb",
+      "Run time": "45.74 s · including preview",
+      "Pipeline": "Fidget → Blender → gltfpack",
+      "Before bytes": "4902292",
+      "After bytes": "3677160",
+      "Clips": "0",
+      "Triangles": "204204",
+      "Warnings": "0",
+      "Helpers": "fidget-cli → blender → gltfpack → node",
+      "Download": "GLB · 3,677,160 bytes",
+      "SHA-256": "6075b13fbeabed8343318de4ecfa938d4fb0f4b2c31cee87637905b388d3f26f"
+    },
+    "related": [
+      [
+        "Fidget",
+        "https://github.com/mkeeter/fidget"
+      ],
+      [
+        "Blender",
+        "https://www.blender.org"
+      ],
+      [
+        "gltfpack",
+        "https://meshoptimizer.org/gltf"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "spirv-tools",
+    "title": "SPIRV-Tools",
+    "tool": "SPIRV-Tools",
+    "url": "https://github.com/KhronosGroup/SPIRV-Tools",
+    "category": "Shaders",
+    "prompt": "Optimize and validate a neon tunnel and measure the image difference.",
+    "caption": "SPIRV-Tools → SPIRV-Cross → Cinder. The preview was rendered on AILAB. 393 of 589,824 pixels changed. Mean absolute error per channel is 0.00022 on a 0–255 scale.",
+    "image": "media/spirv-tools.webp",
+    "file": "media/spirv-tools.spv",
+    "command": "python3 ailab.py geometry sample spirv-tools output",
+    "info": {
+      "Input": "FRAG source",
+      "Output": "shader.spv",
+      "Run time": "1.0 s · including preview",
+      "Engine": "SPIRV-Tools",
+      "Before bytes": "2420",
+      "After bytes": "1584",
+      "Renderer": "Cinder · OpenGL llvmpipe",
+      "Mean channel error": "0.00022",
+      "Changed pixels": "393",
+      "Bytes": "1584",
+      "Helpers": "glslc → spirv-dis → spirv-as → spirv-opt → spirv-val → spirv-cross → xvfb-run",
+      "Source": "tunnel.frag",
+      "Size reduction": "34.5%",
+      "Download": "SPV · 1,584 bytes",
+      "SHA-256": "bbc9e57dd2801ba45031e59d5e7c3663ffb35dabbd50fd85e8a9e94aeb82ccd1"
+    },
+    "related": [
+      [
+        "SPIRV-Cross",
+        "https://github.com/KhronosGroup/SPIRV-Cross"
+      ],
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "trellis-model",
+    "title": "Ice cream express",
+    "tool": "TRELLIS.2",
+    "url": "https://github.com/microsoft/TRELLIS.2",
+    "category": "3D",
+    "prompt": "Reconstruct a miniature ice cream truck as a textured GLB from one picture.",
+    "caption": "Local test output. The recorded engine and run time are shown below.",
+    "image": "media/trellis-model.webp",
+    "file": "media/trellis-model.glb",
+    "command": "python3 ailab.py run trellis-model --input ice.png",
+    "info": {
+      "Engine": "ComfyUI TRELLIS.2 on cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
+      "Run time": "231.187 s · original test, including setup",
+      "Seed": "710",
+      "Host GPU": "22,891 MiB peak in sampled device totals, including other jobs",
+      "Source file": "model.glb · SHA-256 642a0829e4478a27f0c65828e0a26f44a9358f0420cfebb295f9d872f49bd184",
+      "Download": "GLB · 13,724,700 bytes",
+      "SHA-256": "642a0829e4478a27f0c65828e0a26f44a9358f0420cfebb295f9d872f49bd184"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "sonar",
+    "title": "Deep signal",
+    "tool": "Csound + FFmpeg",
+    "url": "https://csound.com",
+    "category": "Workflows",
+    "prompt": "Animate a deep sonar pulse with synchronized sound.",
+    "caption": "Csound synthesizes an original stereo sonar signal. FFmpeg plots its left and right channels on an oscilloscope and synchronizes the video.",
+    "image": "media/sonar.webp",
+    "file": "media/sonar.mp4",
+    "command": "python3 ailab.py geometry ask \"Animate a deep sonar pulse with synchronized sound\" output",
+    "info": {
+      "Input": "CSD source",
+      "Output": "signal.mp4",
+      "Run time": "8.07 s · including preview",
+      "Pipeline": "Csound → FFmpeg",
+      "Frames": "179",
+      "Drift": "22.3",
+      "Helpers": "csound → ffmpeg → ffprobe",
+      "Download": "MP4 · 8,997,807 bytes",
+      "SHA-256": "decf1fd8edef85ca293333103254f5b4101d1918df4b56c2fe8ca8b39e6db3c9"
+    },
+    "related": [
+      [
+        "Csound",
+        "https://csound.com"
+      ],
+      [
+        "FFmpeg",
+        "https://ffmpeg.org"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "aperture",
+    "title": "Brass aperture",
+    "tool": "OpenSCAD + Blender + gltfpack",
+    "url": "https://openscad.org",
+    "category": "Workflows",
+    "prompt": "Machine a brass turbine for a starship engine.",
+    "caption": "OpenSCAD sweeps the turbine blades. Blender bevels the edges and renders the brass finish. gltfpack prepares a validated game mesh.",
+    "image": "media/aperture.webp",
+    "file": "media/aperture.glb",
+    "command": "python3 ailab.py geometry ask \"Machine a brass turbine for a starship engine\" output",
+    "info": {
+      "Input": "SCAD source",
+      "Output": "packed.glb",
+      "Run time": "28.18 s · including preview",
+      "Pipeline": "OpenSCAD → Blender → gltfpack",
+      "Before bytes": "1800628",
+      "After bytes": "669892",
+      "Clips": "0",
+      "Triangles": "55260",
+      "Warnings": "0",
+      "Helpers": "openscad → blender → gltfpack → node",
+      "Download": "GLB · 669,892 bytes",
+      "SHA-256": "dc25a2c60b60d3535925d75fe5e3dc3ab9ad8a5f018de764384d09d2d464144b"
+    },
+    "related": [
+      [
+        "OpenSCAD",
+        "https://openscad.org"
+      ],
+      [
+        "Blender",
+        "https://www.blender.org"
+      ],
+      [
+        "gltfpack",
+        "https://meshoptimizer.org/gltf"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "ltx-animate",
+    "title": "Deep current",
+    "tool": "LTX-2.5",
+    "url": "https://github.com/Lightricks/LTX-2",
+    "category": "Motion",
+    "prompt": "The jellyfish gently contracts its bell, rises slowly and trails its long glowing tentacles. Fixed underwater camera.",
+    "caption": "Animate a still asset into an in-world insert.",
+    "image": "media/ltx-animate.webp",
+    "file": "media/ltx-animate.mp4",
+    "command": "python3 ailab.py run ltx-animate --prompt \"The jellyfish gently contracts its bell, rises slowly and trails its long glowing tentacles. Fixed underwater camera.\" --input reef.png",
+    "info": {
+      "Engine": "ComfyUI LTX-2.5 distilled image-to-video on cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
+      "Run time": "84.672 s · original test, including setup",
+      "Seed": "710",
+      "Host GPU": "31,660 MiB peak in sampled device totals, including other jobs",
+      "Source file": "video.mp4 · SHA-256 1e636a3ae4735cc55428a3c2ff914bff3760b636886c0195a4f8e6aed56a8a0e",
+      "Download": "MP4 · 1,533,247 bytes",
+      "SHA-256": "c79c115299ea1ea77d486a53f6b97253c9827ba3917daf2867d8e06f63a036b1"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "ming-edit",
+    "title": "Lisboa",
+    "tool": "Ming Image",
+    "url": "https://huggingface.co/inclusionAI",
+    "category": "Images",
+    "prompt": "Add the word \"LISBOA\" across the sky in tall bold cream block lettering. Preserve the street, cable car and overall graphic style.",
+    "caption": "Add lettering to an illustrated travel poster.",
+    "image": "media/ming-edit.webp",
+    "file": "media/ming-edit.png",
+    "command": "python3 ailab.py run ming-edit --prompt \"Add the word \\\"LISBOA\\\" across the sky in tall bold cream block lettering. Preserve the street, cable car and overall graphic style.\" --input subway.png",
+    "info": {
+      "Engine": "ComfyUI Ming Image 0.2 Design edit on cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
+      "Run time": "50.531 s · original test, including setup",
+      "Seed": "710",
+      "Host GPU": "30,508 MiB peak in sampled device totals, including other jobs",
+      "Source file": "image.png · SHA-256 5b8d5f090f09eadf8d7bf325e80755de63e1ec6cf3940dd1ffcfbe3dfd148334",
+      "Download": "PNG · 1,818,116 bytes",
+      "SHA-256": "683406eeb75a6c0d776f5ae194e415271a49de243b25e0fe03fff797fb85ef3a"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "cables",
+    "title": "cables.gl",
+    "tool": "cables.gl",
+    "url": "https://github.com/cables-gl/cables",
+    "category": "Design",
+    "prompt": "Trace the cables.gl Lissajous operator as a luminous interference ribbon.",
+    "caption": "The cables.gl Lissajous operator supplies 3D spline coordinates to a local canvas renderer.",
+    "image": "media/cables.webp",
+    "file": "media/cables.png",
+    "command": "python3 ailab.py geometry sample cables output",
+    "info": {
+      "Input": "trusted local JS",
+      "Output": "print.png",
+      "Run time": "7.85 s · including preview",
+      "Width": "900",
+      "Height": "900",
+      "Helpers": "node",
+      "Download": "PNG · 344,759 bytes",
+      "SHA-256": "ff47afb63ba01c5c079081eade104d17cad65cb834c1c387b6850f1cc3ee9bcf"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "glslang",
+    "title": "glslang",
+    "tool": "glslang",
+    "url": "https://github.com/KhronosGroup/glslang",
+    "category": "Shaders",
+    "prompt": "Validate an aurora sky and compile it to Vulkan bytecode.",
+    "caption": "glslang → SPIRV-Tools → SPIRV-Cross → Cinder. The preview was rendered on AILAB.",
+    "image": "media/glslang.webp",
+    "file": "media/glslang.spv",
+    "command": "python3 ailab.py geometry sample glslang output",
+    "info": {
+      "Input": "FRAG source",
+      "Output": "shader.spv",
+      "Run time": "0.48 s · including preview",
+      "Engine": "glslang",
+      "Renderer": "Cinder · OpenGL llvmpipe",
+      "Bytes": "3172",
+      "Helpers": "glslang → spirv-val → spirv-cross → xvfb-run",
+      "Source": "aurora.frag",
+      "Download": "SPV · 3,172 bytes",
+      "SHA-256": "acf759ba5bd8eef6b4378146c5e79cef68f5f69787c5173789b4969162c39cd0"
+    },
+    "related": [
+      [
+        "SPIRV-Tools",
+        "https://github.com/KhronosGroup/SPIRV-Tools"
+      ],
+      [
+        "SPIRV-Cross",
+        "https://github.com/KhronosGroup/SPIRV-Cross"
+      ],
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "vcc",
+    "title": "Vcc / Shady IR",
+    "tool": "Vcc / Shady IR",
+    "url": "https://github.com/shady-gang/shady",
+    "category": "Shaders",
+    "prompt": "Compile C into a binary weave fragment shader.",
+    "caption": "Vcc / Shady IR → SPIRV-Tools → SPIRV-Cross → Cinder. The preview was rendered on AILAB.",
+    "image": "media/vcc.webp",
+    "file": "media/vcc.spv",
+    "command": "python3 ailab.py geometry sample vcc output",
+    "info": {
+      "Input": "C source",
+      "Output": "shader.spv",
+      "Run time": "1.8 s · including preview",
+      "Engine": "Vcc / Shady IR",
+      "Renderer": "Cinder · OpenGL llvmpipe",
+      "Bytes": "2364",
+      "Helpers": "vcc → spirv-val → spirv-cross → xvfb-run",
+      "Source": "loom.c",
+      "Download": "SPV · 2,364 bytes",
+      "SHA-256": "45181135ecb006fbea344a46209e82aff869e78e54300923e2e3cdcbb940cd18"
+    },
+    "related": [
+      [
+        "SPIRV-Tools",
+        "https://github.com/KhronosGroup/SPIRV-Tools"
+      ],
+      [
+        "SPIRV-Cross",
+        "https://github.com/KhronosGroup/SPIRV-Cross"
+      ],
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "shader-cli",
+    "title": "shader-cli",
+    "tool": "shader-cli",
+    "url": "https://github.com/ReScienceLab/shader-cli",
+    "category": "Shaders",
+    "prompt": "Layer fluted glass and halftone over a gradient in the offline Shader Lab renderer.",
+    "caption": "The CLI project engine builds the layers. A local copy of Shader Lab renders them through Three.js with its WebGL backend.",
+    "image": "media/shader-cli.webp",
+    "file": "media/shader-cli.png",
+    "command": "python3 ailab.py geometry sample shader-cli output",
+    "info": {
+      "Input": "JSON source",
+      "Output": "result.png",
+      "Run time": "9.24 s · including preview",
+      "Engine": "shader-cli",
+      "Renderer": "Local Shader Lab · Three.js WebGL fallback",
+      "Bytes": "1798280",
+      "Helpers": "node",
+      "Source": "lab.json",
+      "Download": "PNG · 1,664,880 bytes",
+      "SHA-256": "13f18433aacbde96dc1211d8ac0857b9dd036caeaeb7fee02e89828727d1d91e"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "tixl",
+    "title": "TiXL Core",
+    "tool": "TiXL Core",
+    "url": "https://github.com/tixl3d/tixl",
+    "category": "Design",
+    "prompt": "Use TiXL Core Perlin noise to draw a luminous layered wave field.",
+    "caption": "TiXL Core.dll evaluates Perlin noise on the CPU. Pillow draws the result as layered contours. This sample exercises the library independently of the editor.",
+    "image": "media/tixl.webp",
+    "file": "media/tixl.png",
+    "command": "python3 ailab.py geometry sample tixl output",
+    "info": {
+      "Input": "text integer seed",
+      "Output": "field.png",
+      "Run time": "2.69 s · including preview",
+      "Seed": "57",
+      "Engine": "TiXL Core.dll · MathUtils.PerlinNoise",
+      "Renderer": "Pillow",
+      "Width": "900",
+      "Height": "900",
+      "Helpers": "dotnet",
+      "Download": "PNG · 1,123,292 bytes",
+      "SHA-256": "5a96a120425059a236ad5aed24abdc94c162348c988a125fda58c41b39afa02a"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "flux-image",
+    "title": "Sunlit ceramic",
+    "tool": "FLUX.3 Klein",
+    "url": "https://blackforestlabs.ai",
+    "category": "Images",
+    "prompt": "A photograph of a yellow ceramic mug on a blue wooden table in morning sunlight. Soft shadows, shallow depth of field, a plain pale wall behind it.",
+    "caption": "Render a product still from a text brief.",
+    "image": "media/flux-image.webp",
+    "file": "media/flux-image.png",
+    "command": "python3 ailab.py run flux-image --prompt \"A photograph of a yellow ceramic mug on a blue wooden table in morning sunlight. Soft shadows, shallow depth of field, a plain pale wall behind it.\"",
+    "info": {
+      "Engine": "ComfyUI FLUX.3 Klein distilled on cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
+      "Run time": "17.797 s · original test, including setup",
+      "Seed": "710",
+      "Host GPU": "13,752 MiB peak in sampled device totals, including other jobs",
+      "Source file": "image.png · SHA-256 7e3d434445b62f2e717c1e4573c9be824b4737f18da085cd078798985bf3109f",
+      "Download": "PNG · 1,346,304 bytes",
+      "SHA-256": "eca0e83ba7e0c492c005c6df9fcb1ca45ed0b94ccf4e6598d01e1b58d02878a3"
     },
     "related": [],
     "crop": true,
@@ -137,42 +656,6 @@ const catalog = [
     "pair": false
   },
   {
-    "id": "hound",
-    "title": "Copper hound",
-    "tool": "Blender + dR Gaitkeeper 0.10.3",
-    "url": "https://www.blender.org",
-    "category": "Characters",
-    "prompt": "Build a signal hound for the studio scene. Give it a trot animation.",
-    "caption": "A sculpted, rigged character with articulated parts. The still shows the surface treatment. The animation uses the exported rig.",
-    "image": "media/hound.webp",
-    "file": "media/hound.mp4",
-    "command": "python3 ailab.py game-asset character build hound output --detail hero --finish signal --stage studio --motion trot --video",
-    "info": {
-      "Renderer": "Blender 5.3.1 · Cycles",
-      "Mesh": "156,128 triangles · 0 glTF errors",
-      "Action": "trot",
-      "Operators": "CREATURE_RIG_OT_add, CREATURE_RIG_OT_generate_motion, OBJECT_OT_boolean_auto_difference, EYEANIM_OT_blink",
-      "Download": "MP4 · 419,625 bytes",
-      "SHA-256": "c93700b10a21958ac0e83efed12a0911afff7622b878186ba8716f7de8a6f960"
-    },
-    "related": [
-      [
-        "dR Gaitkeeper 0.10.3",
-        "https://extensions.blender.org/add-ons/gaitkeeper/"
-      ],
-      [
-        "Eye Animation 2.0.0",
-        "https://extensions.blender.org/add-ons/eye-animation/"
-      ],
-      [
-        "Bool Tool 2.1.0",
-        "https://extensions.blender.org/add-ons/bool-tool/"
-      ]
-    ],
-    "crop": true,
-    "pair": false
-  },
-  {
     "id": "flux-edit",
     "title": "Crate repaint",
     "tool": "FLUX.3 Klein",
@@ -191,245 +674,6 @@ const catalog = [
       "Source file": "image.png · SHA-256 3ad5175e4705a6d106f17ff7143fdea938b230fccdef7e6c94bf58bb9b108a84",
       "Download": "PNG · 1,139,708 bytes",
       "SHA-256": "8d953905472e025e900e25e4d98931ed22e522a29fbc5cf2299ca5254d9ed936"
-    },
-    "related": [],
-    "crop": false,
-    "pair": true
-  },
-  {
-    "id": "trellis-model",
-    "title": "Ice cream express",
-    "tool": "TRELLIS.2",
-    "url": "https://github.com/microsoft/TRELLIS.2",
-    "category": "3D",
-    "prompt": "Reconstruct a miniature ice cream truck as a textured GLB from one picture.",
-    "caption": "Local test output. The recorded engine and run time are shown below.",
-    "image": "media/trellis-model.webp",
-    "file": "media/trellis-model.glb",
-    "command": "python3 ailab.py run trellis-model --input ice.png",
-    "info": {
-      "Engine": "ComfyUI TRELLIS.2 on cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
-      "Run time": "231.187 s · original test, including setup",
-      "Seed": "710",
-      "Host GPU": "22,891 MiB peak in sampled device totals, including other jobs",
-      "Source file": "model.glb · SHA-256 642a0829e4478a27f0c65828e0a26f44a9358f0420cfebb295f9d872f49bd184",
-      "Download": "GLB · 13,724,700 bytes",
-      "SHA-256": "642a0829e4478a27f0c65828e0a26f44a9358f0420cfebb295f9d872f49bd184"
-    },
-    "related": [],
-    "crop": false,
-    "pair": true
-  },
-  {
-    "id": "sound",
-    "title": "Airlock",
-    "tool": "Csound",
-    "url": "https://csound.com",
-    "category": "Audio",
-    "prompt": "Synthesize a short mechanical locking cue for an airlock.",
-    "caption": "Local test output. The recorded engine and run time are shown below.",
-    "image": "media/sound.webp",
-    "file": "media/sound.wav",
-    "command": "python3 ailab.py run sound",
-    "info": {
-      "Engine": "WSL Ubuntu Csound offline PCM",
-      "Run time": "1.234 s · original test, including setup",
-      "Host GPU": "3,614 MiB peak in sampled device totals, including other jobs",
-      "Source file": "lock.wav · SHA-256 ab1ac7a6ac75e3f9a831b612a86dbc9a7be021474d7c376f1f229801cb795fcf",
-      "Download": "WAV · 480,078 bytes",
-      "SHA-256": "dc265c4a2e6794261120e217e33c8c6ca61b3cff48e45b89fbc37b032d01bf90"
-    },
-    "related": [],
-    "crop": false,
-    "pair": false
-  },
-  {
-    "id": "manim",
-    "title": "Manim",
-    "tool": "Manim",
-    "url": "https://www.manim.community",
-    "category": "Motion",
-    "prompt": "Animate vector diagrams and geometric explanations.",
-    "caption": "Animate vector diagrams and geometric explanations. The preview comes from the test run. The download contains the motion.mp4 output.",
-    "image": "media/manim.webp",
-    "file": "media/manim.mp4",
-    "command": "python3 ailab.py geometry sample manim output",
-    "info": {
-      "Input": "Python scene",
-      "Output": "motion.mp4",
-      "Run time": "4.21 s · including preview",
-      "Frames": "48",
-      "Mean delta": "1.77",
-      "Helpers": "bash",
-      "Download": "MP4 · 80,115 bytes",
-      "SHA-256": "edb7a34a83e46442f7ad0bd033dae577ac5413641e5714000654fe3c5197abd6"
-    },
-    "related": [
-      [
-        "HyperFrames",
-        "https://github.com/heygen-com/hyperframes"
-      ]
-    ],
-    "crop": false,
-    "pair": true
-  },
-  {
-    "id": "hyperframes",
-    "title": "HyperFrames",
-    "tool": "HyperFrames",
-    "url": "https://github.com/heygen-com/hyperframes",
-    "category": "Motion",
-    "prompt": "Render local HTML, CSS and JavaScript compositions.",
-    "caption": "Render local HTML, CSS and JavaScript compositions. The preview comes from the test run. The download contains the motion.mp4 output.",
-    "image": "media/hyperframes.webp",
-    "file": "media/hyperframes.mp4",
-    "command": "python3 ailab.py geometry sample hyperframes output",
-    "info": {
-      "Input": "HTML project",
-      "Output": "motion.mp4",
-      "Run time": "10.3 s · including preview",
-      "Frames": "48",
-      "Mean delta": "29.11",
-      "Helpers": "hyperframes",
-      "Download": "MP4 · 596,331 bytes",
-      "SHA-256": "01289fe69db2f78e8649082c19dd917c0a92ecd63e175e5904a7ff1c6c36ac18"
-    },
-    "related": [],
-    "crop": false,
-    "pair": true
-  },
-  {
-    "id": "neon",
-    "title": "Night watch",
-    "tool": "Blender + MPFB 2.0.18",
-    "url": "https://www.blender.org",
-    "category": "Characters",
-    "prompt": "Build a midnight warden for the alley scene. Give it a walk animation.",
-    "caption": "A sculpted, rigged character with articulated parts. The still shows the surface treatment. The animation uses the exported rig.",
-    "image": "media/neon.webp",
-    "file": "media/neon.mp4",
-    "command": "python3 ailab.py game-asset character build warden output --detail hero --finish midnight --stage alley --motion walk --portrait --video",
-    "info": {
-      "Renderer": "Blender 5.3.1 · Cycles",
-      "Mesh": "215,808 triangles · 0 glTF errors",
-      "Action": "walk",
-      "Operators": "HumanService.create_human, HumanService.add_builtin_rig, GAIT_OT_create, GAIT_OT_bake_one, OBJECT_OT_boolean_auto_difference, EYEANIM_OT_blink",
-      "Motion": "Moveset Free by NoMicro Studio, https://moveset3d.com/",
-      "Download": "MP4 · 368,984 bytes",
-      "SHA-256": "77b9ca9512001796f276a843168c7757d73f83fd08dc3241143e3b435ce1dc98"
-    },
-    "related": [
-      [
-        "MPFB 2.0.18",
-        "https://extensions.blender.org/add-ons/mpfb/"
-      ],
-      [
-        "Moveset Free 1.3.14",
-        "https://extensions.blender.org/add-ons/moveset/"
-      ],
-      [
-        "Eye Animation 2.0.0",
-        "https://extensions.blender.org/add-ons/eye-animation/"
-      ],
-      [
-        "Bool Tool 2.1.0",
-        "https://extensions.blender.org/add-ons/bool-tool/"
-      ]
-    ],
-    "crop": true,
-    "pair": false
-  },
-  {
-    "id": "chuck-lantern",
-    "title": "Lantern",
-    "tool": "ChucK",
-    "url": "https://chuck.stanford.edu",
-    "category": "Audio",
-    "prompt": "Make a small, bright lantern cue with timed synthesized notes.",
-    "caption": "Local test output. The recorded engine and run time are shown below.",
-    "image": "media/chuck-lantern.webp",
-    "file": "media/chuck-lantern.wav",
-    "command": "python3 ailab.py run chuck-lantern",
-    "info": {
-      "Engine": "WSL Ubuntu ChucK offline",
-      "Run time": "1.25 s · original test, including setup",
-      "Seed": "710",
-      "Host GPU": "3,808 MiB peak in sampled device totals, including other jobs",
-      "Source file": "lantern.wav · SHA-256 bb97ed205d5835403d921846764797894851cfab6d761478a0a8f713c64c5dd3",
-      "Download": "WAV · 3,840,078 bytes",
-      "SHA-256": "665eef96eb3546c19bb6b8de78af580876ce5db2c7080e95d6742cf3d27121e7"
-    },
-    "related": [],
-    "crop": false,
-    "pair": false
-  },
-  {
-    "id": "minimax-video",
-    "title": "Origami fox",
-    "tool": "MiniMax H3",
-    "url": "https://huggingface.co/MiniMaxAI",
-    "category": "Motion",
-    "prompt": "Close shot of a small glowing origami fox made of folded amber paper crossing a mossy log at night in a deep green ancient forest. Tiny fireflies drift. The fox pauses, turns its head toward the camera. Soft cinematic lighting, tactile stop-motion look, shallow focus.",
-    "caption": "Animate a folded paper creature in a miniature forest.",
-    "image": "media/minimax-video.webp",
-    "file": "media/minimax-video.mp4",
-    "command": "python3 ailab.py run minimax-video --prompt \"Close shot of a small glowing origami fox made of folded amber paper crossing a mossy log at night in a deep green ancient forest. Tiny fireflies drift. The fox pauses, turns its head toward the camera. Soft cinematic lighting, tactile stop-motion look, shallow focus.\"",
-    "info": {
-      "Engine": "ComfyUI MiniMax-H3 turbo on cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
-      "Run time": "85.062 s · original test, including setup",
-      "Seed": "710",
-      "Host GPU": "31,831 MiB peak in sampled device totals, including other jobs",
-      "Source file": "video.mp4 · SHA-256 d51423384bf97c8c21d69a0bb93694a20d178dee241339fd32d6a8f721340dcc",
-      "Download": "MP4 · 1,081,447 bytes",
-      "SHA-256": "5ba98050de25dfefaad263e1ac3c27acc0df077830e66bdeaa30efb5cc7ba590"
-    },
-    "related": [],
-    "crop": true,
-    "pair": false
-  },
-  {
-    "id": "ming-edit",
-    "title": "Lisboa",
-    "tool": "Ming Image",
-    "url": "https://huggingface.co/inclusionAI",
-    "category": "Images",
-    "prompt": "Add the word \"LISBOA\" across the sky in tall bold cream block lettering. Preserve the street, cable car and overall graphic style.",
-    "caption": "Add lettering to an illustrated travel poster.",
-    "image": "media/ming-edit.webp",
-    "file": "media/ming-edit.png",
-    "command": "python3 ailab.py run ming-edit --prompt \"Add the word \\\"LISBOA\\\" across the sky in tall bold cream block lettering. Preserve the street, cable car and overall graphic style.\" --input subway.png",
-    "info": {
-      "Engine": "ComfyUI Ming Image 0.2 Design edit on cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
-      "Run time": "50.531 s · original test, including setup",
-      "Seed": "710",
-      "Host GPU": "30,508 MiB peak in sampled device totals, including other jobs",
-      "Source file": "image.png · SHA-256 5b8d5f090f09eadf8d7bf325e80755de63e1ec6cf3940dd1ffcfbe3dfd148334",
-      "Download": "PNG · 1,818,116 bytes",
-      "SHA-256": "683406eeb75a6c0d776f5ae194e415271a49de243b25e0fe03fff797fb85ef3a"
-    },
-    "related": [],
-    "crop": false,
-    "pair": true
-  },
-  {
-    "id": "ltx-animate",
-    "title": "Deep current",
-    "tool": "LTX-2.5",
-    "url": "https://github.com/Lightricks/LTX-2",
-    "category": "Motion",
-    "prompt": "The jellyfish gently contracts its bell, rises slowly and trails its long glowing tentacles. Fixed underwater camera.",
-    "caption": "Animate a still asset into an in-world insert.",
-    "image": "media/ltx-animate.webp",
-    "file": "media/ltx-animate.mp4",
-    "command": "python3 ailab.py run ltx-animate --prompt \"The jellyfish gently contracts its bell, rises slowly and trails its long glowing tentacles. Fixed underwater camera.\" --input reef.png",
-    "info": {
-      "Engine": "ComfyUI LTX-2.5 distilled image-to-video on cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
-      "Run time": "84.672 s · original test, including setup",
-      "Seed": "710",
-      "Host GPU": "31,660 MiB peak in sampled device totals, including other jobs",
-      "Source file": "video.mp4 · SHA-256 1e636a3ae4735cc55428a3c2ff914bff3760b636886c0195a4f8e6aed56a8a0e",
-      "Download": "MP4 · 1,533,247 bytes",
-      "SHA-256": "c79c115299ea1ea77d486a53f6b97253c9827ba3917daf2867d8e06f63a036b1"
     },
     "related": [],
     "crop": false,
@@ -458,6 +702,77 @@ const catalog = [
     "related": [],
     "crop": false,
     "pair": true
+  },
+  {
+    "id": "processing-loop",
+    "title": "Orbital loop",
+    "tool": "Processing",
+    "url": "https://github.com/processing/processing4",
+    "category": "Motion",
+    "prompt": "Render a procedural P3D animation and encode its frames into a short loop.",
+    "caption": "Local test output. The recorded engine and run time are shown below.",
+    "image": "media/processing-loop.webp",
+    "file": "media/processing-loop.mp4",
+    "command": "python3 ailab.py run processing-loop",
+    "info": {
+      "Engine": "Processing P3D on NVIDIA GeForce RTX 5090/PCIe/SSE2 + FFmpeg h264_nvenc",
+      "Run time": "48.625 s · original test, including setup",
+      "Seed": "710",
+      "Host GPU": "3,863 MiB peak in sampled device totals, including other jobs",
+      "Source file": "loop.mp4 · SHA-256 ee9022f635caed7b88e96d450edab3482d11b5804d8979906083d31ea5bc624d",
+      "Download": "MP4 · 1,083,310 bytes",
+      "SHA-256": "dd5c0d7960736ea50a02737dc98a6e8026f0f14a98a2b9313e14f56d48b6d57a"
+    },
+    "related": [],
+    "crop": true,
+    "pair": false
+  },
+  {
+    "id": "sound",
+    "title": "Airlock",
+    "tool": "Csound",
+    "url": "https://csound.com",
+    "category": "Audio",
+    "prompt": "Synthesize a short mechanical locking cue for an airlock.",
+    "caption": "Local test output. The recorded engine and run time are shown below.",
+    "image": "media/sound.webp",
+    "file": "media/sound.wav",
+    "command": "python3 ailab.py run sound",
+    "info": {
+      "Engine": "WSL Ubuntu Csound offline PCM",
+      "Run time": "1.234 s · original test, including setup",
+      "Host GPU": "3,614 MiB peak in sampled device totals, including other jobs",
+      "Source file": "lock.wav · SHA-256 ab1ac7a6ac75e3f9a831b612a86dbc9a7be021474d7c376f1f229801cb795fcf",
+      "Download": "WAV · 480,078 bytes",
+      "SHA-256": "dc265c4a2e6794261120e217e33c8c6ca61b3cff48e45b89fbc37b032d01bf90"
+    },
+    "related": [],
+    "crop": false,
+    "pair": false
+  },
+  {
+    "id": "chuck-lantern",
+    "title": "Lantern",
+    "tool": "ChucK",
+    "url": "https://chuck.stanford.edu",
+    "category": "Audio",
+    "prompt": "Make a small, bright lantern cue with timed synthesized notes.",
+    "caption": "Local test output. The recorded engine and run time are shown below.",
+    "image": "media/chuck-lantern.webp",
+    "file": "media/chuck-lantern.wav",
+    "command": "python3 ailab.py run chuck-lantern",
+    "info": {
+      "Engine": "WSL Ubuntu ChucK offline",
+      "Run time": "1.25 s · original test, including setup",
+      "Seed": "710",
+      "Host GPU": "3,808 MiB peak in sampled device totals, including other jobs",
+      "Source file": "lantern.wav · SHA-256 bb97ed205d5835403d921846764797894851cfab6d761478a0a8f713c64c5dd3",
+      "Download": "WAV · 3,840,078 bytes",
+      "SHA-256": "665eef96eb3546c19bb6b8de78af580876ce5db2c7080e95d6742cf3d27121e7"
+    },
+    "related": [],
+    "crop": false,
+    "pair": false
   },
   {
     "id": "pd-cue",
@@ -924,6 +1239,47 @@ const catalog = [
     "pair": false
   },
   {
+    "id": "neon",
+    "title": "Night watch",
+    "tool": "Blender + MPFB 2.0.18",
+    "url": "https://www.blender.org",
+    "category": "Characters",
+    "prompt": "Build a midnight warden for the alley scene. Give it a walk animation.",
+    "caption": "A sculpted, rigged character with articulated parts. The still shows the surface treatment. The animation uses the exported rig.",
+    "image": "media/neon.webp",
+    "file": "media/neon.mp4",
+    "command": "python3 ailab.py game-asset character build warden output --detail hero --finish midnight --stage alley --motion walk --portrait --video",
+    "info": {
+      "Renderer": "Blender 5.3.1 · Cycles",
+      "Mesh": "215,808 triangles · 0 glTF errors",
+      "Action": "walk",
+      "Operators": "HumanService.create_human, HumanService.add_builtin_rig, GAIT_OT_create, GAIT_OT_bake_one, OBJECT_OT_boolean_auto_difference, EYEANIM_OT_blink",
+      "Motion": "Moveset Free by NoMicro Studio, https://moveset3d.com/",
+      "Download": "MP4 · 368,984 bytes",
+      "SHA-256": "77b9ca9512001796f276a843168c7757d73f83fd08dc3241143e3b435ce1dc98"
+    },
+    "related": [
+      [
+        "MPFB 2.0.18",
+        "https://extensions.blender.org/add-ons/mpfb/"
+      ],
+      [
+        "Moveset Free 1.3.14",
+        "https://extensions.blender.org/add-ons/moveset/"
+      ],
+      [
+        "Eye Animation 2.0.0",
+        "https://extensions.blender.org/add-ons/eye-animation/"
+      ],
+      [
+        "Bool Tool 2.1.0",
+        "https://extensions.blender.org/add-ons/bool-tool/"
+      ]
+    ],
+    "crop": true,
+    "pair": false
+  },
+  {
     "id": "patina",
     "title": "Weathered sentinel",
     "tool": "Blender + MPFB 2.0.18",
@@ -951,6 +1307,42 @@ const catalog = [
       [
         "Moveset Free 1.3.14",
         "https://extensions.blender.org/add-ons/moveset/"
+      ],
+      [
+        "Eye Animation 2.0.0",
+        "https://extensions.blender.org/add-ons/eye-animation/"
+      ],
+      [
+        "Bool Tool 2.1.0",
+        "https://extensions.blender.org/add-ons/bool-tool/"
+      ]
+    ],
+    "crop": true,
+    "pair": false
+  },
+  {
+    "id": "hound",
+    "title": "Copper hound",
+    "tool": "Blender + dR Gaitkeeper 0.10.3",
+    "url": "https://www.blender.org",
+    "category": "Characters",
+    "prompt": "Build a signal hound for the studio scene. Give it a trot animation.",
+    "caption": "A sculpted, rigged character with articulated parts. The still shows the surface treatment. The animation uses the exported rig.",
+    "image": "media/hound.webp",
+    "file": "media/hound.mp4",
+    "command": "python3 ailab.py game-asset character build hound output --detail hero --finish signal --stage studio --motion trot --video",
+    "info": {
+      "Renderer": "Blender 5.3.1 · Cycles",
+      "Mesh": "156,128 triangles · 0 glTF errors",
+      "Action": "trot",
+      "Operators": "CREATURE_RIG_OT_add, CREATURE_RIG_OT_generate_motion, OBJECT_OT_boolean_auto_difference, EYEANIM_OT_blink",
+      "Download": "MP4 · 419,625 bytes",
+      "SHA-256": "c93700b10a21958ac0e83efed12a0911afff7622b878186ba8716f7de8a6f960"
+    },
+    "related": [
+      [
+        "dR Gaitkeeper 0.10.3",
+        "https://extensions.blender.org/add-ons/gaitkeeper/"
       ],
       [
         "Eye Animation 2.0.0",
@@ -2105,6 +2497,99 @@ const catalog = [
     "pair": true
   },
   {
+    "id": "unirig",
+    "title": "UniRig",
+    "tool": "UniRig",
+    "url": "https://github.com/VAST-AI-Research/UniRig",
+    "category": "3D",
+    "prompt": "Predict a skeleton and skin weights on an unrigged character.",
+    "caption": "UniRig infers bones and skin weights. Blender imports the FBX and counts weighted vertices.",
+    "image": "media/unirig.webp",
+    "file": "media/unirig.fbx",
+    "command": "python3 ailab.py geometry sample unirig output",
+    "info": {
+      "Input": "static mesh",
+      "Output": "rig.fbx",
+      "Run time": "180.7 s · including preview",
+      "Weighted": "18206",
+      "Bones": "52",
+      "Helpers": "python → blender",
+      "Download": "FBX · 1,282,380 bytes",
+      "SHA-256": "1c468225aae8f664b0638c94000574c5741de21a0e582cc8ab4be87538a3a527"
+    },
+    "related": [
+      [
+        "Blender",
+        "https://www.blender.org"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "magicarticulate",
+    "title": "MagicArticulate",
+    "tool": "MagicArticulate",
+    "url": "https://github.com/Seed3D/MagicArticulate",
+    "category": "3D",
+    "prompt": "Propose bone hierarchy and joint placement for review.",
+    "caption": "This operator proposes a joint hierarchy for a kestrel. Use UniRig when you also need vertex weights.",
+    "image": "media/magicarticulate.webp",
+    "file": "media/magicarticulate.txt",
+    "command": "python3 ailab.py geometry sample magicarticulate output",
+    "info": {
+      "Input": "static mesh",
+      "Output": "skeleton.txt",
+      "Run time": "146.31 s · including preview",
+      "Bones": "34",
+      "Helpers": "python",
+      "Download": "TXT · 2,421 bytes",
+      "SHA-256": "f05fa36076ffc190c4bba26011e62c2d9704458e647b032bf986804e239f0628"
+    },
+    "related": [
+      [
+        "UniRig",
+        "https://github.com/VAST-AI-Research/UniRig"
+      ],
+      [
+        "Blender",
+        "https://www.blender.org"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "manim",
+    "title": "Manim",
+    "tool": "Manim",
+    "url": "https://www.manim.community",
+    "category": "Motion",
+    "prompt": "Animate vector diagrams and geometric explanations.",
+    "caption": "Animate vector diagrams and geometric explanations. The preview comes from the test run. The download contains the motion.mp4 output.",
+    "image": "media/manim.webp",
+    "file": "media/manim.mp4",
+    "command": "python3 ailab.py geometry sample manim output",
+    "info": {
+      "Input": "Python scene",
+      "Output": "motion.mp4",
+      "Run time": "4.21 s · including preview",
+      "Frames": "48",
+      "Mean delta": "1.77",
+      "Helpers": "bash",
+      "Download": "MP4 · 80,115 bytes",
+      "SHA-256": "edb7a34a83e46442f7ad0bd033dae577ac5413641e5714000654fe3c5197abd6"
+    },
+    "related": [
+      [
+        "HyperFrames",
+        "https://github.com/heygen-com/hyperframes"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
     "id": "synfig",
     "title": "Synfig",
     "tool": "Synfig",
@@ -2131,6 +2616,31 @@ const catalog = [
         "https://github.com/heygen-com/hyperframes"
       ]
     ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "hyperframes",
+    "title": "HyperFrames",
+    "tool": "HyperFrames",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "category": "Motion",
+    "prompt": "Render local HTML, CSS and JavaScript compositions.",
+    "caption": "Render local HTML, CSS and JavaScript compositions. The preview comes from the test run. The download contains the motion.mp4 output.",
+    "image": "media/hyperframes.webp",
+    "file": "media/hyperframes.mp4",
+    "command": "python3 ailab.py geometry sample hyperframes output",
+    "info": {
+      "Input": "HTML project",
+      "Output": "motion.mp4",
+      "Run time": "10.3 s · including preview",
+      "Frames": "48",
+      "Mean delta": "29.11",
+      "Helpers": "hyperframes",
+      "Download": "MP4 · 596,331 bytes",
+      "SHA-256": "01289fe69db2f78e8649082c19dd917c0a92ecd63e175e5904a7ff1c6c36ac18"
+    },
+    "related": [],
     "crop": false,
     "pair": true
   },
@@ -2364,20 +2874,20 @@ const catalog = [
     "url": "https://github.com/alicevision/Meshroom",
     "category": "3D",
     "prompt": "Build a photogrammetry graph and calibrate the image inputs.",
-    "caption": "Build a photogrammetry graph and calibrate the image inputs. The preview comes from the test run. The download contains the cameras.sfm output.",
+    "caption": "AliceVision initializes the cameras and records intrinsics from synthetic views. This example stops at CameraInit.",
     "image": "media/meshroom.webp",
     "file": "media/meshroom.sfm",
     "command": "python3 ailab.py geometry sample meshroom output",
     "info": {
       "Input": "photo folder",
       "Output": "cameras.sfm",
-      "Run time": "1.88 s · including preview",
+      "Run time": "3.01 s · including preview",
       "Inputs": "9",
       "Views": "9",
       "Intrinsics": "1",
       "Helpers": "meshroom_batch",
-      "Download": "SFM · 4,672 bytes",
-      "SHA-256": "50152cd7a5d656bec25d173a80916ac9acaa3a7366d7b66b66960969c7aaa2b6"
+      "Download": "SFM · 4,662 bytes",
+      "SHA-256": "3e9ad991b45ce175a19796464abf35625cce15980fba6a9903d5d6cbdf0cacdd"
     },
     "related": [],
     "crop": false,
@@ -2928,6 +3438,31 @@ const catalog = [
     "pair": true
   },
   {
+    "id": "cuacd",
+    "title": "CuACD",
+    "tool": "CuACD",
+    "url": "https://github.com/eliphatfs/cuacd",
+    "category": "3D",
+    "prompt": "Build a batch of convex hulls for five separate parts using CuACD on CUDA.",
+    "caption": "CuACD produces a convex hull for each disconnected part on CUDA. Use CoACD to partition a single concave component.",
+    "image": "media/cuacd.webp",
+    "file": "media/cuacd.glb",
+    "command": "python3 ailab.py geometry sample cuacd output",
+    "info": {
+      "Input": "static mesh",
+      "Output": "colliders.glb",
+      "Run time": "60.27 s · including preview",
+      "Mode": "CuACD batch hull per component",
+      "Hulls": "5",
+      "Helpers": "python",
+      "Download": "GLB · 13,168 bytes",
+      "SHA-256": "7fea70f30a355d5f4ce9904ec5454f2295a9a877463fb9381edaa31e37175d9c"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
     "id": "bff",
     "title": "Boundary First Flattening",
     "tool": "Boundary First Flattening",
@@ -3084,31 +3619,6 @@ const catalog = [
       "Execution": "Local CPU",
       "Download": "NPY · 17,024 bytes",
       "SHA-256": "f59d3e623ab7f296b50455355ad03dfa688130447536569d06a4132a32e67e20"
-    },
-    "related": [],
-    "crop": false,
-    "pair": true
-  },
-  {
-    "id": "cables",
-    "title": "cables.gl",
-    "tool": "cables.gl",
-    "url": "https://github.com/cables-gl/cables",
-    "category": "Design",
-    "prompt": "Trace the cables.gl Lissajous operator as a luminous interference ribbon.",
-    "caption": "Trace the cables.gl Lissajous operator as a luminous interference ribbon. The preview comes from the test run. The download contains the print.png output.",
-    "image": "media/cables.webp",
-    "file": "media/cables.png",
-    "command": "python3 ailab.py geometry sample cables output",
-    "info": {
-      "Input": "trusted local JS",
-      "Output": "print.png",
-      "Run time": "7.85 s · including preview",
-      "Width": "900",
-      "Height": "900",
-      "Helpers": "node",
-      "Download": "PNG · 344,759 bytes",
-      "SHA-256": "ff47afb63ba01c5c079081eade104d17cad65cb834c1c387b6850f1cc3ee9bcf"
     },
     "related": [],
     "crop": false,
@@ -3463,6 +3973,506 @@ const catalog = [
       "SHA-256": "e8ea18b863107fca5560d3899b83f7e64fb9698b8abf6eadd456cbbe1a270c31"
     },
     "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "glslviewer",
+    "title": "glslViewer",
+    "tool": "glslViewer",
+    "url": "https://github.com/patriciogonzalezvivo/glslViewer",
+    "category": "Shaders",
+    "prompt": "Draw a copper sun above rippling water.",
+    "caption": "glslViewer. The preview was rendered on AILAB.",
+    "image": "media/glslviewer.webp",
+    "file": "media/glslviewer.png",
+    "command": "python3 ailab.py geometry sample glslviewer output",
+    "info": {
+      "Input": "FRAG source",
+      "Output": "result.png",
+      "Run time": "3.35 s · including preview",
+      "Engine": "glslViewer",
+      "Bytes": "358112",
+      "Helpers": "xvfb-run",
+      "Source": "solar.frag",
+      "Download": "PNG · 221,692 bytes",
+      "SHA-256": "34afa639ffff6f41f5ad02adb07f4927d312da7edebabda6feede60bb5bea7d0"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "materialx",
+    "title": "MaterialX",
+    "tool": "MaterialX",
+    "url": "https://github.com/AcademySoftwareFoundation/MaterialX",
+    "category": "Shaders",
+    "prompt": "Generate GLSL from a MaterialX procedural stone graph.",
+    "caption": "MaterialX → Cinder. The preview was rendered on AILAB.",
+    "image": "media/materialx.webp",
+    "file": "media/materialx.frag",
+    "command": "python3 ailab.py geometry sample materialx output",
+    "info": {
+      "Input": "MTLX source",
+      "Output": "surface.frag",
+      "Run time": "0.54 s · including preview",
+      "Engine": "MaterialX",
+      "Renderer": "Cinder · OpenGL llvmpipe",
+      "Bytes": "25771",
+      "Helpers": "python → xvfb-run",
+      "Source": "agate.mtlx",
+      "Download": "FRAG · 25,771 bytes",
+      "SHA-256": "cf34f900b6ae21912b40f591d409d4b13e7b15787da553d86c02fd4d753ceee6"
+    },
+    "related": [
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "shady",
+    "title": "Shady",
+    "tool": "Shady",
+    "url": "https://codeberg.org/polyfloyd/shady",
+    "category": "Shaders",
+    "prompt": "Paint a turquoise storm using Shadertoy coordinates.",
+    "caption": "Shady. The preview was rendered on AILAB.",
+    "image": "media/shady.webp",
+    "file": "media/shady.png",
+    "command": "python3 ailab.py geometry sample shady output",
+    "info": {
+      "Input": "GLSL source",
+      "Output": "result.png",
+      "Run time": "1.57 s · including preview",
+      "Engine": "Shady",
+      "Bytes": "743761",
+      "Helpers": "xvfb-run",
+      "Source": "storm.glsl",
+      "Download": "PNG · 824,129 bytes",
+      "SHA-256": "a0d4fc4e9809f47c2c25d62e228545b0dad3cd32e8cea206391dd4c4a788d31e"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "slang",
+    "title": "Slang",
+    "tool": "Slang",
+    "url": "https://github.com/shader-slang/slang",
+    "category": "Shaders",
+    "prompt": "Compile an iridescent lens fragment to SPIR-V with Slang.",
+    "caption": "Slang → SPIRV-Tools → SPIRV-Cross → Cinder. The preview was rendered on AILAB.",
+    "image": "media/slang.webp",
+    "file": "media/slang.spv",
+    "command": "python3 ailab.py geometry sample slang output",
+    "info": {
+      "Input": "SLANG source",
+      "Output": "shader.spv",
+      "Run time": "0.7 s · including preview",
+      "Engine": "Slang",
+      "Renderer": "Cinder · OpenGL llvmpipe",
+      "Bytes": "1444",
+      "Helpers": "slangc → spirv-val → spirv-cross → xvfb-run",
+      "Source": "loop.slang",
+      "Download": "SPV · 1,444 bytes",
+      "SHA-256": "3276f5c237bff48dfa79fbce53cc25959897b6dde8339954f901369b100f1228"
+    },
+    "related": [
+      [
+        "SPIRV-Tools",
+        "https://github.com/KhronosGroup/SPIRV-Tools"
+      ],
+      [
+        "SPIRV-Cross",
+        "https://github.com/KhronosGroup/SPIRV-Cross"
+      ],
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "naga",
+    "title": "Naga",
+    "tool": "Naga",
+    "url": "https://github.com/gfx-rs/wgpu/tree/trunk/naga",
+    "category": "Shaders",
+    "prompt": "Validate WGSL and translate a dotted eclipse to SPIR-V.",
+    "caption": "Naga → SPIRV-Tools → SPIRV-Cross → Cinder. The preview was rendered on AILAB.",
+    "image": "media/naga.webp",
+    "file": "media/naga.spv",
+    "command": "python3 ailab.py geometry sample naga output",
+    "info": {
+      "Input": "WGSL source",
+      "Output": "shader.spv",
+      "Run time": "0.32 s · including preview",
+      "Engine": "Naga",
+      "Renderer": "Cinder · OpenGL llvmpipe",
+      "Bytes": "1236",
+      "Helpers": "naga → spirv-val → spirv-cross → xvfb-run",
+      "Source": "eclipse.wgsl",
+      "Download": "SPV · 1,236 bytes",
+      "SHA-256": "da9465f8f02a4669e23cfdd9d19d5711d9205f77591505fd6fc7e671ab841dca"
+    },
+    "related": [
+      [
+        "SPIRV-Tools",
+        "https://github.com/KhronosGroup/SPIRV-Tools"
+      ],
+      [
+        "SPIRV-Cross",
+        "https://github.com/KhronosGroup/SPIRV-Cross"
+      ],
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "wesl",
+    "title": "WESL",
+    "tool": "WESL",
+    "url": "https://github.com/wgsl-tooling-wg/wesl-rs",
+    "category": "Shaders",
+    "prompt": "Compile a conditional WebGPU light ribbon and render its WGSL.",
+    "caption": "WESL → Naga → SPIRV-Tools → SPIRV-Cross → Cinder. The preview was rendered on AILAB.",
+    "image": "media/wesl.webp",
+    "file": "media/wesl.wgsl",
+    "command": "python3 ailab.py geometry sample wesl output",
+    "info": {
+      "Input": "WESL source",
+      "Output": "strand.wgsl",
+      "Run time": "0.4 s · including preview",
+      "Engine": "WESL",
+      "Renderer": "Cinder · OpenGL llvmpipe",
+      "Bytes": "300",
+      "Helpers": "wesl → naga → spirv-val → spirv-cross → xvfb-run",
+      "Source": "strand.wesl",
+      "Download": "WGSL · 300 bytes",
+      "SHA-256": "079520906a3c92e5c6ab19ae200d7247dcf988df2c0f9f0c08942a41e49a485d"
+    },
+    "related": [
+      [
+        "Naga",
+        "https://github.com/gfx-rs/wgpu/tree/trunk/naga"
+      ],
+      [
+        "SPIRV-Tools",
+        "https://github.com/KhronosGroup/SPIRV-Tools"
+      ],
+      [
+        "SPIRV-Cross",
+        "https://github.com/KhronosGroup/SPIRV-Cross"
+      ],
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "tint",
+    "title": "Tint",
+    "tool": "Tint",
+    "url": "https://dawn.googlesource.com/dawn/+/refs/heads/main/src/tint/",
+    "category": "Shaders",
+    "prompt": "Translate a spiral of cut paper from WGSL to SPIR-V.",
+    "caption": "Tint → SPIRV-Tools → SPIRV-Cross → Cinder. The preview was rendered on AILAB.",
+    "image": "media/tint.webp",
+    "file": "media/tint.spv",
+    "command": "python3 ailab.py geometry sample tint output",
+    "info": {
+      "Input": "WGSL source",
+      "Output": "shader.spv",
+      "Run time": "0.83 s · including preview",
+      "Engine": "Tint",
+      "Renderer": "Cinder · OpenGL llvmpipe",
+      "Bytes": "1244",
+      "Helpers": "tint → spirv-val → spirv-cross → xvfb-run",
+      "Source": "swirl.wgsl",
+      "Download": "SPV · 1,244 bytes",
+      "SHA-256": "8e6616840ee41d051fc8bdba89c954768cb765034b576a8dc605d3f7fc36f49e"
+    },
+    "related": [
+      [
+        "SPIRV-Tools",
+        "https://github.com/KhronosGroup/SPIRV-Tools"
+      ],
+      [
+        "SPIRV-Cross",
+        "https://github.com/KhronosGroup/SPIRV-Cross"
+      ],
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "osl",
+    "title": "Open Shading Language",
+    "tool": "Open Shading Language",
+    "url": "https://github.com/AcademySoftwareFoundation/OpenShadingLanguage",
+    "category": "Shaders",
+    "prompt": "Compile and bake a veined malachite material using testshade.",
+    "caption": "Open Shading Language. The preview was rendered on AILAB.",
+    "image": "media/osl.webp",
+    "file": "media/osl.oso",
+    "command": "python3 ailab.py geometry sample osl output",
+    "info": {
+      "Input": "OSL source",
+      "Output": "malachite.oso",
+      "Run time": "0.59 s · including preview",
+      "Engine": "Open Shading Language",
+      "Bytes": "2864",
+      "Helpers": "ld-linux-x86-64.so.2",
+      "Source": "malachite.osl",
+      "Download": "OSO · 2,669 bytes",
+      "SHA-256": "7686c1fc74219792e7dd374c5e4ca39e4f793304306dbc444c7e72714e623eed"
+    },
+    "related": [],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "dxc",
+    "title": "DirectX Shader Compiler",
+    "tool": "DirectX Shader Compiler",
+    "url": "https://github.com/microsoft/DirectXShaderCompiler",
+    "category": "Shaders",
+    "prompt": "Build a gold fan in HLSL for DirectX and preview the SPIR-V target.",
+    "caption": "DirectX Shader Compiler → SPIRV-Tools → SPIRV-Cross → Cinder. The preview was rendered on AILAB. The download is DXIL. The image uses the parallel SPIR-V build of the same HLSL.",
+    "image": "media/dxc.webp",
+    "file": "media/dxc.dxil",
+    "command": "python3 ailab.py geometry sample dxc output",
+    "info": {
+      "Input": "HLSL source",
+      "Output": "shader.dxil",
+      "Run time": "0.36 s · including preview",
+      "Engine": "DirectX Shader Compiler",
+      "Preview target": "SPIR-V sibling of DXIL",
+      "Renderer": "Cinder · OpenGL llvmpipe",
+      "Bytes": "3412",
+      "Helpers": "dxc → spirv-val → spirv-cross → xvfb-run",
+      "Source": "fan.hlsl",
+      "Download": "DXIL · 3,412 bytes",
+      "SHA-256": "4c05f99900e7f7379db9348c325dc071185fb7acc0ce44846bbc7013b82f6cb5"
+    },
+    "related": [
+      [
+        "SPIRV-Tools",
+        "https://github.com/KhronosGroup/SPIRV-Tools"
+      ],
+      [
+        "SPIRV-Cross",
+        "https://github.com/KhronosGroup/SPIRV-Cross"
+      ],
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "spirv-cross",
+    "title": "SPIRV-Cross",
+    "tool": "SPIRV-Cross",
+    "url": "https://github.com/KhronosGroup/SPIRV-Cross",
+    "category": "Shaders",
+    "prompt": "Decompile a prismatic jewel into GLSL and compare it with its source.",
+    "caption": "SPIRV-Cross → SPIRV-Tools → Cinder. The preview was rendered on AILAB. 0 of 589,824 pixels changed. Mean absolute error per channel is 0.0 on a 0–255 scale.",
+    "image": "media/spirv-cross.webp",
+    "file": "media/spirv-cross.frag",
+    "command": "python3 ailab.py geometry sample spirv-cross output",
+    "info": {
+      "Input": "FRAG source",
+      "Output": "converted.frag",
+      "Run time": "0.95 s · including preview",
+      "Engine": "SPIRV-Cross",
+      "Renderer": "Cinder · OpenGL llvmpipe",
+      "Mean channel error": "0.0",
+      "Changed pixels": "0",
+      "Bytes": "991",
+      "Helpers": "glslc → spirv-val → spirv-cross → xvfb-run",
+      "Source": "jewel.frag",
+      "Download": "FRAG · 991 bytes",
+      "SHA-256": "0bd4d850a58c9eafc52ce139c57b5385d085ac3ac623c91b8189a5261370a45f"
+    },
+    "related": [
+      [
+        "SPIRV-Tools",
+        "https://github.com/KhronosGroup/SPIRV-Tools"
+      ],
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "sokol-shdc",
+    "title": "sokol-shdc",
+    "tool": "sokol-shdc",
+    "url": "https://github.com/floooh/sokol-tools",
+    "category": "Shaders",
+    "prompt": "Pack a cellular foam shader into an engine header and render the emitted fragment.",
+    "caption": "sokol-shdc → Cinder. The preview was rendered on AILAB.",
+    "image": "media/sokol-shdc.webp",
+    "file": "media/sokol-shdc.h",
+    "command": "python3 ailab.py geometry sample sokol-shdc output",
+    "info": {
+      "Input": "GLSL source",
+      "Output": "foam.h",
+      "Run time": "0.75 s · including preview",
+      "Engine": "sokol-shdc",
+      "Renderer": "Cinder · OpenGL llvmpipe",
+      "Bytes": "7012",
+      "Helpers": "sokol-shdc → xvfb-run",
+      "Source": "foam.glsl",
+      "Download": "H · 6,761 bytes",
+      "SHA-256": "4c787066703fdaa02848b793534704832138c5bce90364a7e916e32211c3ae2a"
+    },
+    "related": [
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "sdl-shadercross",
+    "title": "SDL_shadercross",
+    "tool": "SDL_shadercross",
+    "url": "https://github.com/libsdl-org/SDL_shadercross",
+    "category": "Shaders",
+    "prompt": "Translate a plaid fabric fragment from SPIR-V to HLSL and render the round trip.",
+    "caption": "SDL_shadercross → DirectX Shader Compiler → SPIRV-Tools → SPIRV-Cross → Cinder. The preview was rendered on AILAB. 535 of 589,824 pixels changed. Mean absolute error per channel is 0.00038 on a 0–255 scale.",
+    "image": "media/sdl-shadercross.webp",
+    "file": "media/sdl-shadercross.hlsl",
+    "command": "python3 ailab.py geometry sample sdl-shadercross output",
+    "info": {
+      "Input": "FRAG source",
+      "Output": "translated.hlsl",
+      "Run time": "0.92 s · including preview",
+      "Engine": "SDL_shadercross",
+      "Renderer": "Cinder · OpenGL llvmpipe",
+      "Mean channel error": "0.00038",
+      "Changed pixels": "535",
+      "Bytes": "1385",
+      "Helpers": "glslc → shadercross → dxc → spirv-val → spirv-cross → xvfb-run",
+      "Source": "loom.frag",
+      "Download": "HLSL · 1,385 bytes",
+      "SHA-256": "886a3c5a4c6129a33b95a8d02cf314d9bf5b5fba7dd0d559294d78188fdc38be"
+    },
+    "related": [
+      [
+        "DirectX Shader Compiler",
+        "https://github.com/microsoft/DirectXShaderCompiler"
+      ],
+      [
+        "SPIRV-Tools",
+        "https://github.com/KhronosGroup/SPIRV-Tools"
+      ],
+      [
+        "SPIRV-Cross",
+        "https://github.com/KhronosGroup/SPIRV-Cross"
+      ],
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "bgfx-shaderc",
+    "title": "bgfx shaderc",
+    "tool": "bgfx shaderc",
+    "url": "https://github.com/bkaradzic/bgfx/tree/master/tools/shaderc",
+    "category": "Shaders",
+    "prompt": "Build an engine shader for a red giant and read back its GLSL payload.",
+    "caption": "bgfx shaderc → Cinder. The preview was rendered on AILAB.",
+    "image": "media/bgfx-shaderc.webp",
+    "file": "media/bgfx-shaderc.bin",
+    "command": "python3 ailab.py geometry sample bgfx-shaderc output",
+    "info": {
+      "Input": "SC source",
+      "Output": "flare.bin",
+      "Run time": "1.89 s · including preview",
+      "Engine": "bgfx shaderc",
+      "Renderer": "Cinder · OpenGL llvmpipe",
+      "Bytes": "531",
+      "Helpers": "bgfx-shaderc → xvfb-run",
+      "Source": "flare.sc",
+      "Download": "BIN · 531 bytes",
+      "SHA-256": "9db1bb4b0363dc3a0603d2486816f1504f57751f16f06966a397143d78161dda"
+    },
+    "related": [
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ]
+    ],
+    "crop": false,
+    "pair": true
+  },
+  {
+    "id": "shader-minifier",
+    "title": "Shader Minifier",
+    "tool": "Shader Minifier",
+    "url": "https://github.com/laurentlb/shader-minifier",
+    "category": "Shaders",
+    "prompt": "Compress a sine wave etching into compact GLSL without changing its appearance.",
+    "caption": "Shader Minifier → Cinder. The preview was rendered on AILAB. 0 of 589,824 pixels changed. Mean absolute error per channel is 0.0 on a 0–255 scale.",
+    "image": "media/shader-minifier.webp",
+    "file": "media/shader-minifier.frag",
+    "command": "python3 ailab.py geometry sample shader-minifier output",
+    "info": {
+      "Input": "FRAG source",
+      "Output": "small.frag",
+      "Run time": "1.27 s · including preview",
+      "Engine": "Shader Minifier",
+      "Before bytes": "337",
+      "After bytes": "270",
+      "Renderer": "Cinder · OpenGL llvmpipe",
+      "Mean channel error": "0.0",
+      "Changed pixels": "0",
+      "Bytes": "270",
+      "Helpers": "ld-linux-x86-64.so.2 → xvfb-run",
+      "Source": "wave.frag",
+      "Size reduction": "19.9%",
+      "Download": "FRAG · 270 bytes",
+      "SHA-256": "ea0f10532ff09f4006ff800e3fa309aa7c90eb9c18f54de7390b839675c8866c"
+    },
+    "related": [
+      [
+        "Cinder",
+        "https://github.com/cinder/Cinder"
+      ]
+    ],
     "crop": false,
     "pair": true
   }

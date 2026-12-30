@@ -1,0 +1,60 @@
+OpenShadingLanguage 1.00
+# Compiled by oslc 1.15.8.0
+shader malachite
+oparam	color	Cout	0 0 0		%read{2147483647,-1} %write{16,16}
+global	float	u	%read{0,0} %write{2147483647,-1}
+global	float	v	%read{1,1} %write{2147483647,-1}
+local	point	p	%read{3,4} %write{2,2}
+local	float	q	%read{8,8} %write{7,7}
+local	float	vein	%read{10,13} %write{9,9}
+temp	float	$tmp1	%read{2,2} %write{0,0}
+const	float	$const2	5		%read{0,4} %write{2147483647,-1}
+temp	float	$tmp2	%read{2,2} %write{1,1}
+const	float	$const4	3		%read{1,1} %write{2147483647,-1}
+const	float	$const6	0		%read{2,2} %write{2147483647,-1}
+temp	float	$tmp3	%read{7,7} %write{3,3}
+const	string	$const7	"perlin"		%read{3,5} %write{2147483647,-1}
+const	float	$const8	0.119999997		%read{6,6} %write{2147483647,-1}
+temp	float	$tmp4	%read{6,6} %write{5,5}
+temp	point	$tmp5	%read{5,5} %write{4,4}
+temp	float	$tmp6	%read{7,7} %write{6,6}
+temp	float	$tmp7	%read{9,9} %write{8,8}
+const	float	$const10	37		%read{8,8} %write{2147483647,-1}
+temp	color	$tmp8	%read{16,16} %write{12,12}
+const	color	$const11	0.00800000038 0.0700000003 0.057		%read{12,12} %write{2147483647,-1}
+const	color	$const12	0.0799999982 0.699999988 0.419999987		%read{12,12} %write{2147483647,-1}
+const	float	$const13	0.5		%read{10,11} %write{2147483647,-1}
+temp	float	$tmp11	%read{11,11} %write{10,10}
+temp	float	$tmp12	%read{12,12} %write{11,11}
+const	color	$const14	0.550000012 0.300000012 0.109999999		%read{15,15} %write{2147483647,-1}
+temp	float	$tmp14	%read{15,15} %write{14,14}
+temp	float	$tmp15	%read{14,14} %write{13,13}
+const	float	$const16	22		%read{14,14} %write{2147483647,-1}
+temp	color	$tmp16	%read{16,16} %write{15,15}
+code ___main___
+# malachite.osl:3
+#   float q=noise("perlin",p)+.12*noise("perlin",p*5);
+	mul		$tmp1 u $const2 	%filename{"malachite.osl"} %line{3} %argrw{"wrr"}
+	mul		$tmp2 v $const4 	%argrw{"wrr"}
+	point		p $tmp1 $tmp2 $const6 	%argrw{"wrrr"}
+# malachite.osl:4
+#   float vein=sin(37*q);
+	noise		$tmp3 $const7 p 	%line{4} %argrw{"wrr"}
+	mul		$tmp5 p $const2 	%argrw{"wrr"}
+	noise		$tmp4 $const7 $tmp5 	%argrw{"wrr"}
+	mul		$tmp6 $const8 $tmp4 	%argrw{"wrr"}
+	add		q $tmp3 $tmp6 	%argrw{"wrr"}
+# malachite.osl:5
+#   Cout=mix(color(.008,.07,.057),color(.08,.7,.42),.5+.5*vein)+color(.55,.3,.11)*pow(abs(vein),22);
+	mul		$tmp7 $const10 q 	%line{5} %argrw{"wrr"}
+	sin		vein $tmp7 	%argrw{"wr"}
+# malachite.osl:6
+# }
+	mul		$tmp11 $const13 vein 	%line{6} %argrw{"wrr"}
+	add		$tmp12 $const13 $tmp11 	%argrw{"wrr"}
+	mix		$tmp8 $const11 $const12 $tmp12 	%argrw{"wrrr"}
+	abs		$tmp15 vein 	%argrw{"wr"}
+	pow		$tmp14 $tmp15 $const16 	%argrw{"wrr"}
+	mul		$tmp16 $const14 $tmp14 	%argrw{"wrr"}
+	add		Cout $tmp8 $tmp16 	%argrw{"wrr"}
+	end

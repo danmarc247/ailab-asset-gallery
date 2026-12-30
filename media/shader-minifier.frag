@@ -1,0 +1,2 @@
+#version 410
+layout(location=0)out vec4 color;void main(){vec2 s=gl_FragCoord.xy/384.-1.;color=vec4(clamp(mix(vec3(.96,.87,.7),vec3(.13,.14,.12),smoothstep(.12,.45,sin((s.y+sin(s.x*4.+s.y*6.)*.07+sin(s.x*2.-s.y)*.28)*122.))*(1.-smoothstep(.89,1.,length(s)))),0.,1.),1);}

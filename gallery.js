@@ -83,7 +83,7 @@ function feature(delta){
 $('total').textContent=catalog.length;$('prev').onclick=()=>feature(-1);$('next').onclick=()=>feature(1);
 feature(0);draw();addEventListener('hashchange',route);route();
 document.addEventListener('play',e=>document.querySelectorAll('audio,video').forEach(a=>{if(a!==e.target)a.pause()}),true);
-$('about').onclick=()=>{
+$('method').onclick=$('about').onclick=()=>{
  $('section').textContent='AILAB / Method';
  $('body').innerHTML='<div class="details"><h2 id="dTitle">One local workstation</h2><p>An agent selects tools, writes scripts, and hands files between them. The generators run locally on Windows or Linux under WSL. This page serves the finished files.</p><dl><dt>Graphics</dt><dd>NVIDIA GeForce RTX 5090 · 32 GB</dd><dt>CPU</dt><dd>Geometry, audio synthesis, conversion, and software rendering also run locally.</dd><dt>Prompts</dt><dd>Model entries use the recorded generation brief. Other examples show a request an agent can turn into a local command.</dd><dt>Evidence</dt><dd>Open any card for its tool, sample request, format and file checksum. Timings refer to an individual recorded run. Host GPU readings include other applications.</dd><dt>Previews</dt><dd>Geometry diagrams show exported data. Audio waveforms come from the downloadable recording. Some plug-ins are illustrated by their rendered proof.</dd></dl><p>Search by name, file format or task. Saved examples stay in this browser.</p></div>';
  $('detail').showModal();$('detail').scrollTop=0;
